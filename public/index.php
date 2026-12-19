@@ -123,17 +123,23 @@ $page = $router->resolve($path, $_GET);
 $nonce = base64_encode(random_bytes(16));
 define('PL_NONCE', $nonce);
 
-// Content-Security-Policy (CSP): a list of places the browser may load each
-// kind of resource from. Anything not on the list is refused.
+// Content-Security-Policy (CSP): an origin allowlist telling the browser
+// which hosts it may load scripts, styles, fonts, images, audio, and icon
+// SVG fetches from. Using `'unsafe-inline'` (without a `'nonce-...'` token,
+// which would force browsers to block any un-nonced Cloudflare edge script or
+// Web Component dynamic loader helper) keeps third-party script origins locked
+// out while playing nicely with Cloudflare, Web Awesome Pro 3.16.0, Font
+// Awesome Pro+ (`data-fa-kit-code`), and the RaggieSoft Network Bar.
 $csp = implode('; ', [
     "default-src 'self'",
-    "script-src 'self' 'nonce-{$nonce}' https://ka-p.webawesome.com https://kit.fontawesome.com https://ka-p.fontawesome.com https://assets.raggiesoft.com",
-    "style-src 'self' 'unsafe-inline' https://ka-p.webawesome.com https://kit.fontawesome.com https://ka-p.fontawesome.com https://assets.raggiesoft.com",
-    "font-src 'self' data: https://ka-p.webawesome.com https://kit.fontawesome.com https://ka-p.fontawesome.com https://assets.raggiesoft.com",
-    "img-src 'self' data: https://assets.raggiesoft.com https://ka-p.webawesome.com https://ka-p.fontawesome.com",
+    "script-src 'self' 'unsafe-inline' https://*.webawesome.com https://*.fontawesome.com https://assets.raggiesoft.com https://*.raggiesoft.com https://static.cloudflareinsights.com",
+    "style-src 'self' 'unsafe-inline' https://*.webawesome.com https://*.fontawesome.com https://assets.raggiesoft.com https://*.raggiesoft.com",
+    "font-src 'self' data: https://*.webawesome.com https://*.fontawesome.com https://assets.raggiesoft.com",
+    "img-src 'self' data: https://assets.raggiesoft.com https://*.raggiesoft.com https://*.webawesome.com https://*.fontawesome.com",
     "media-src 'self' https://assets.raggiesoft.com",
-    "connect-src 'self' https://ka-p.webawesome.com https://kit.fontawesome.com https://ka-p.fontawesome.com https://assets.raggiesoft.com",
-    "frame-ancestors 'none'",
+    "connect-src 'self' https://*.webawesome.com https://*.fontawesome.com https://assets.raggiesoft.com https://*.raggiesoft.com https://cloudflareinsights.com https://*.cloudflareinsights.com",
+    "frame-src 'self' https://*.raggiesoft.com",
+    "frame-ancestors 'self' https://raggiesoft.com https://*.raggiesoft.com",
     "base-uri 'self'",
     "form-action 'self'",
 ]);

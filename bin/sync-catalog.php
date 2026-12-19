@@ -208,13 +208,75 @@ function parseVtt(string $path): array
 }
 
 /**
- * Keeps only a small, safe set of HTML tags from the catalog's story notes.
- * Even though this is our own data, trimming it down means a stray tag can
- * never break the page layout.
+ * Keeps only a small, safe set of HTML tags from the catalog's story notes,
+ * and normalizes any legacy `®` on "The Cosmic Tidal Lock Sound" to common-law `™`.
  */
 function cleanHtml(string $html): string
 {
-    return strip_tags($html, '<p><em><strong><br><ul><ol><li>');
+    $clean = strip_tags($html, '<p><em><strong><br><ul><ol><li>');
+    return str_replace('Cosmic Tidal Lock Sound®', 'Cosmic Tidal Lock Sound™', $clean);
+}
+
+/**
+ * Converts a Story Cinema™ `start` timestamp (such as `"2:04"` or `"00:00:34.657"`)
+ * into seconds (`124.0` or `34.657`).
+ */
+function sceneStartToSeconds(int|float|string $stamp): float
+{
+    if (is_int($stamp) || is_float($stamp)) {
+        return round((float) $stamp, 3);
+    }
+    return str_contains($stamp, ':') ? vttTimeToSeconds($stamp) : round((float) $stamp, 3);
+}
+
+/**
+ * Reads an album's `tracks.json` file from `raggiesoft-assets` and indexes any
+ * `stageMedia` scenes by `fileName`, normalizing relative `/...` paths onto
+ * `https://assets.raggiesoft.com/...` and cycling gentle Ken Burns camera
+ * motions when a scene omits an explicit `motion` key.
+ *
+ * @return array<string, list<array{start: float, src: string, alt: string, kicker: string, caption: string, motion: string}>>
+ */
+function loadAlbumCinemaScenes(string $tracksJsonPath): array
+{
+    if (!is_file($tracksJsonPath)) {
+        return [];
+    }
+    $decoded = json_decode((string) file_get_contents($tracksJsonPath), true, 512, JSON_THROW_ON_ERROR);
+    $motions = ['push-in', 'float', 'pan-right', 'pull-out', 'pan-left', 'drift-up-right'];
+    $byFile = [];
+    foreach ($decoded['tracks'] ?? [] as $rawTrack) {
+        $fn = (string) ($rawTrack['fileName'] ?? '');
+        $media = $rawTrack['stageMedia'] ?? [];
+        if ($fn === '' || !is_array($media) || $media === []) {
+            continue;
+        }
+        $scenes = [];
+        foreach (array_values($media) as $idx => $item) {
+            if (!is_array($item) || ($item['kind'] ?? 'image') !== 'image') {
+                continue;
+            }
+            $src = trim((string) ($item['src'] ?? ''));
+            if ($src === '') {
+                continue;
+            }
+            if (str_starts_with($src, '/')) {
+                $src = 'https://assets.raggiesoft.com' . $src;
+            }
+            $scenes[] = [
+                'start'   => sceneStartToSeconds($item['start'] ?? 0),
+                'src'     => $src,
+                'alt'     => (string) ($item['alt'] ?? ''),
+                'kicker'  => (string) ($item['kicker'] ?? ''),
+                'caption' => (string) ($item['caption'] ?? ''),
+                'motion'  => (string) ($item['motion'] ?? $motions[$idx % count($motions)]),
+            ];
+        }
+        if ($scenes !== []) {
+            $byFile[$fn] = $scenes;
+        }
+    }
+    return $byFile;
 }
 
 /**
@@ -237,6 +299,7 @@ foreach ($showDefinitions as $def) {
         exit(1);
     }
 
+    $albumCinema = loadAlbumCinemaScenes($assetsRoot . '/' . $def['albumSlug'] . '/tracks.json');
     $tracks = [];
     $totalSeconds = 0;
     foreach ($album['tracks'] as $track) {
@@ -260,6 +323,7 @@ foreach ($showDefinitions as $def) {
             // into the function on the right, reading top-to-bottom like a
             // recipe. Here: build the file path, then parse it into cues.
             'cues'         => ($assetsRoot . '/' . $def['albumSlug'] . '/lyrics/' . $fileName . '.vtt') |> parseVtt(...),
+            'cinemaScenes' => $albumCinema[$fileName] ?? [],
         ];
     }
 

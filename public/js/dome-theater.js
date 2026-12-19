@@ -53,7 +53,10 @@
   var chapterLabel = $('[data-dome-chapter-label]');
   var announcer = $('[data-dome-announcer]');
   var noteChapter = $('[data-dome-note-chapter]');
+  var kickerEl = $('[data-dome-kicker]');
   var captionEl = $('[data-dome-caption]');
+  var cinemaWrap = $('[data-dome-cinema]');
+  var cinemaImgs = [$('[data-dome-cinema-a]'), $('[data-dome-cinema-b]')];
   var playBtn = $('[data-dome-play]');
   var playIcon = $('[data-dome-play-icon]');
   var seek = $('[data-dome-seek]');
@@ -69,7 +72,7 @@
   // 2. Remembered comfort settings (saved in this browser only).
   // ------------------------------------------------------------------
   var PREFS_KEY = 'rs-planetarium-dome-prefs';
-  var prefs = { 'soft-lights': false, studio: false, 'read-lyrics': false, volume: 85 };
+  var prefs = { 'story-cinema': true, 'soft-lights': false, studio: false, 'read-lyrics': false, volume: 85 };
   try {
     var saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
     // `Object.keys` lists an object's property names; copy over saved values.
@@ -88,6 +91,8 @@
   var current = Math.max(0, Math.min(chapters.length - 1, (data.startChapter || 1) - 1)); // 0-based index.
   var started = false;   // Has the visitor pressed Begin yet?
   var cueIndex = -1;     // Which lyric line is showing (-1 = none).
+  var sceneIndex = -1;   // Which Story Cinema™ scene is showing (-1 = none).
+  var activeSlot = 0;    // Double-buffer index (0 or 1) for smooth crossfades.
   var seeking = false;   // Is the visitor dragging the position slider?
 
   // ------------------------------------------------------------------
@@ -146,6 +151,62 @@
     lyricEl.textContent = isDirection ? trimmed.replace(/^[\[(]|[\])]$/g, '') : trimmed;
   }
 
+  /**
+   * Projects (or hides) the active Story Cinema™ widescreen keyframe plate
+   * using two alternating `<img>` buffers so scene transitions dissolve
+   * smoothly while applying one of the 8 GPU Ken Burns camera movements.
+   */
+  function syncCinemaScene(time, forceReset) {
+    var ch = chapters[current];
+    var list = (prefs['story-cinema'] && ch && ch.cinemaScenes) ? ch.cinemaScenes : [];
+    if (!cinemaWrap || !cinemaImgs[0] || !cinemaImgs[1] || list.length === 0) {
+      sceneIndex = -1;
+      stage.removeAttribute('data-has-cinema');
+      if (cinemaImgs[0]) { cinemaImgs[0].classList.remove('is-visible'); }
+      if (cinemaImgs[1]) { cinemaImgs[1].classList.remove('is-visible'); }
+      if (kickerEl) { kickerEl.hidden = true; kickerEl.textContent = ''; }
+      if (ch) { captionEl.textContent = ch.caption; }
+      return;
+    }
+
+    var found = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (time >= (list[i].start || 0)) { found = i; } else { break; }
+    }
+    if (!forceReset && found === sceneIndex) { return; }
+    sceneIndex = found;
+
+    var item = list[found];
+    var nextSlot = activeSlot === 0 ? 1 : 0;
+    var nextImg = cinemaImgs[nextSlot];
+    var prevImg = cinemaImgs[activeSlot];
+    activeSlot = nextSlot;
+
+    stage.setAttribute('data-has-cinema', 'true');
+    nextImg.setAttribute('data-motion', item.motion || 'push-in');
+    nextImg.alt = item.alt || '';
+    if (nextImg.getAttribute('src') !== item.src) {
+      nextImg.src = item.src;
+    }
+    // Restart the CSS Ken Burns transform cleanly on the incoming plate.
+    nextImg.classList.remove('is-visible');
+    void nextImg.offsetWidth;
+    nextImg.classList.add('is-visible');
+    prevImg.classList.remove('is-visible');
+
+    // Preload the upcoming scene in the chapter so transitions never flash blank.
+    if (list[found + 1] && list[found + 1].src) {
+      var pre = new window.Image();
+      pre.src = list[found + 1].src;
+    }
+
+    if (kickerEl) {
+      kickerEl.textContent = item.kicker || '';
+      kickerEl.hidden = !item.kicker;
+    }
+    captionEl.textContent = item.caption || ch.caption;
+  }
+
   // ------------------------------------------------------------------
   // 5. Loading and playing chapters.
   // ------------------------------------------------------------------
@@ -159,6 +220,7 @@
     current = index;
     var ch = chapters[index];
     cueIndex = -1;
+    sceneIndex = -1;
     showLyric('');
 
     // Pick the audio file (studio quality is larger but richer).
@@ -172,6 +234,7 @@
     chapterLabel.textContent = 'Chapter ' + ch.number + ' · ' + ch.title;
     noteChapter.textContent = 'Chapter ' + ch.number + ': ' + ch.title;
     captionEl.textContent = ch.caption;
+    syncCinemaScene(0, true);
     timeTotal.textContent = clock(ch.duration);
     seek.max = String(Math.max(1, Math.round(ch.duration)));
     seek.value = '0';
@@ -299,6 +362,7 @@
       timeNow.textContent = clock(audio.currentTime);
     }
     syncLyric(audio.currentTime);
+    syncCinemaScene(audio.currentTime, false);
   });
   audio.addEventListener('loadedmetadata', function () {
     // The real file length can differ slightly from the catalog's.
@@ -380,6 +444,7 @@
       var key = sw.getAttribute('data-dome-setting');
       prefs[key] = !!sw.checked;
       savePrefs();
+      if (key === 'story-cinema') { syncCinemaScene(audio.currentTime || 0, true); }
       if (key === 'soft-lights' && started) { showLightsForShow(); }
       if (key === 'read-lyrics') { applyReadLyrics(); }
       if (key === 'studio' && started) {
@@ -401,7 +466,8 @@
     lyricEl.setAttribute('aria-live', prefs['read-lyrics'] ? 'polite' : 'off');
   }
 
-  // Start in the welcome state with the house lights up.
+  // Start in the welcome state with the house lights up (and preview the first chapter's scene gently behind the welcome dimmer).
+  syncCinemaScene(0, true);
   showPanel('welcome');
   setLights('up');
 })();

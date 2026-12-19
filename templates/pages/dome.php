@@ -61,6 +61,7 @@ $domeData = [
         'scene' => $scenes[$t->number]['kind'] ?? 'deep-field',
         'caption' => $scenes[$t->number]['caption'] ?? '',
         'cues' => $t->cues,
+        'cinemaScenes' => DomeScenes::scenesForChapter($show->id, $t),
     ], $show->tracks),
 ];
 $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
@@ -86,6 +87,13 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
       <div class="scene-ring"></div>
       <div class="scene-orbit"><div class="scene-moon"></div></div>
       <div class="scene-extra"></div>
+    </div>
+    <!-- Layer 2b: Story Cinema™ widescreen projection (double-buffered for
+         smooth dissolves + gentle GPU Ken Burns motion, still under reduced motion). -->
+    <div class="dome-cinema" data-dome-cinema aria-hidden="true">
+      <img class="dome-cinema-img" data-dome-cinema-a alt="">
+      <img class="dome-cinema-img" data-dome-cinema-b alt="">
+      <div class="dome-cinema-shade"></div>
     </div>
     <div class="dome-house-lights" aria-hidden="true"></div>
 
@@ -162,6 +170,7 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
 
   <!-- COMFORT & SOUND SETTINGS -->
   <div class="dome-settings" role="group" aria-label="Viewing comfort">
+    <wa-switch data-dome-setting="story-cinema" checked hint="Project widescreen Story Cinema™ scenes where filmed.">Story Cinema™ projection</wa-switch>
     <wa-switch data-dome-setting="soft-lights" hint="The dome never goes fully dark.">Keep the house lights partly up</wa-switch>
     <wa-switch data-dome-setting="studio" hint="Higher quality, larger download.">Studio-quality sound</wa-switch>
     <wa-switch data-dome-setting="read-lyrics" hint="For screen reader users.">Announce each lyric line</wa-switch>
@@ -172,6 +181,7 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
     <section class="dome-note" aria-labelledby="dome-note-title">
       <h2 id="dome-note-title" class="dome-note-title"><wa-icon name="star-christmas" aria-hidden="true"></wa-icon> On the dome now</h2>
       <p class="dome-note-chapter" data-dome-note-chapter><?= $e($show->chapter($startChapter)?->title ?? '') ?></p>
+      <p class="dome-note-kicker" data-dome-kicker hidden></p>
       <p class="dome-note-text" data-dome-caption><?= $e($scenes[$startChapter]['caption'] ?? '') ?></p>
     </section>
 
@@ -180,11 +190,16 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
     <nav class="dome-chapters" aria-labelledby="dome-chapters-title">
       <h2 id="dome-chapters-title" class="dome-note-title"><wa-icon name="list-ol" aria-hidden="true"></wa-icon> Chapters</h2>
       <ol>
-        <?php foreach ($show->tracks as $track): ?>
+        <?php foreach ($show->tracks as $track):
+            $hasCinema = DomeScenes::scenesForChapter($show->id, $track) !== [];
+        ?>
           <li>
             <a href="<?= $e($show->domeUrl) ?>?chapter=<?= $track->number ?>" data-dome-jump="<?= $track->number ?>"<?= $track->number === $startChapter ? ' aria-current="true"' : '' ?>>
               <span class="dc-num"><?= $track->number ?></span>
               <span class="dc-title"><?= $e($track->title) ?></span>
+              <?php if ($hasCinema): ?>
+                <span class="dc-cinema" title="Includes Story Cinema™ scenes"><wa-icon name="film" aria-hidden="true"></wa-icon><span class="visually-hidden"> (Story Cinema™ scenes included)</span></span>
+              <?php endif; ?>
               <span class="dc-time"><?= $e($track->duration) ?></span>
             </a>
           </li>

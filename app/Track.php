@@ -39,6 +39,8 @@ final readonly class Track
      * @param string $storyHtml  Short story note (trusted, pre-cleaned HTML).
      * @param array<int, array{start: float, end: float, text: string}> $cues
      *                           Timed lyric lines for the Dome Theater.
+     * @param array<int, array{start: float, src: string, alt: string, kicker: string, caption: string, motion: string}> $cinemaScenes
+     *                           Timed Story Cinema™ widescreen scenes from tracks.json.
      */
     public function __construct(
         public int $number,
@@ -51,6 +53,7 @@ final readonly class Track
         public string $listenUrl,
         public string $storyHtml,
         public array $cues,
+        public array $cinemaScenes = [],
     ) {
     }
 
@@ -72,6 +75,7 @@ final readonly class Track
             listenUrl: (string) $row['listenUrl'],
             storyHtml: (string) $row['storyHtml'],
             cues: (array) $row['cues'],
+            cinemaScenes: (array) ($row['cinemaScenes'] ?? []),
         );
     }
 

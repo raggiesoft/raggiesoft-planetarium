@@ -63,7 +63,7 @@ define('PL_FA_KIT', 'ec060982d4');
 // A "cache-busting" version stamp added to our own CSS/JS links
 // (`planetarium.css?v=20261218a`). Changing it forces browsers and Cloudflare
 // to download fresh copies after an update.
-define('PL_ASSET_VERSION', '20261218b');
+define('PL_ASSET_VERSION', '20261218c');
 
 // --------------------------------------------------------------------------
 // 4. The autoloader.

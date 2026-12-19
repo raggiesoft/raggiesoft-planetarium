@@ -241,6 +241,32 @@
                             "end": 329.5,
                             "text": "[Outro — Upward Synth Sweep Fading into the Starfield]"
                         }
+                    ],
+                    "cinemaScenes": [
+                        {
+                            "start": 0,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e002-c004-p001-umbral-hush-ring-night.jpg",
+                            "alt": "Vespera's glowing planetary rings arching above Caelum-IV during the Umbral Hush",
+                            "kicker": "1:1 Synchronous Orbit • Half in Shadow, Half in Light",
+                            "caption": "\"Half in the shadow, half in the light / And I'm in a tidal lock with you!\" — Like Caelum-IV locked forever toward ringed Vespera, sibling loyalty keeps one constant face turned homeward.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 121,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e002-c005-p001-purple-ocean-swim-and-scan.jpg",
+                            "alt": "The family running water assays and wading along the calm purple sea of Caelum-IV under Vespera",
+                            "kicker": "0.88G Telemetry • Charting the Math They Couldn't See",
+                            "caption": "\"You are the only anchor in my sky / We're charting the math that they couldn't see\" — Scientific water scans clear the violet sea along Caelum-IV's 48-hour sun-and-ring cycle.",
+                            "motion": "float"
+                        },
+                        {
+                            "start": 197,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e002-c009-p001-mother-grove-amphitheater.jpg",
+                            "alt": "Glowing bio-silica fronds surrounding the basalt Mother-Grove Amphitheater on Caelum-IV",
+                            "kicker": "Origin of The Cosmic Tidal Lock Sound",
+                            "caption": "\"No matter how I turn, no matter where I fly / Yeah, I'm in a tidal lock with you!\" — Natural harmonic reflections off Caelum-IV's basalt amphitheater give birth to the band's signature ambient shimmer.",
+                            "motion": "pan-right"
+                        }
                     ]
                 },
                 {
@@ -519,7 +545,8 @@
                             "end": 298.5,
                             "text": "[Outro — Fast Sequencer Fading into Deep Space]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 3,
@@ -767,7 +794,8 @@
                             "end": 329,
                             "text": "[Outro — Sustained Classical Piano Chord Fading into Silence]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 4,
@@ -1040,7 +1068,8 @@
                             "end": 359,
                             "text": "[Outro — Echoing Spatial Reverb Fading to Total Silence]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 5,
@@ -1273,7 +1302,8 @@
                             "end": 329,
                             "text": "[Outro — Warm Bass Hum Melting into Quiet Silence]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 6,
@@ -1284,7 +1314,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-sanctuary-zero-g/web-mp3/1-06-synchronous.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-sanctuary-zero-g/hq-mp3/1-06-synchronous.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-sanctuary-zero-g/synchronous",
-                    "storyHtml": "<p>Positioned just past the halfway mark of the CD, <em>Synchronous</em> is Cassidy’s 7-minute progressive instrumental magnum opus. In astrophysics, a tidal lock is also known as \"synchronous rotation,\" representing perfect, mathematical alignment. </p>\n<p>Lyrically sparse, the track relies entirely on Cassidy's virtuosic classical piano training layered over massive, sweeping analog synthesizers. It is an intricate, building instrumental suite that maps out the orbital mechanics of the band's independent empire. It pushes the physical limits of the CD format and the emotional limits of The Cosmic Tidal Lock Sound®.</p>",
+                    "storyHtml": "<p>Positioned just past the halfway mark of the CD, <em>Synchronous</em> is Cassidy’s 7-minute progressive instrumental magnum opus. In astrophysics, a tidal lock is also known as \"synchronous rotation,\" representing perfect, mathematical alignment. </p>\n<p>Lyrically sparse, the track relies entirely on Cassidy's virtuosic classical piano training layered over massive, sweeping analog synthesizers. It is an intricate, building instrumental suite that maps out the orbital mechanics of the band's independent empire. It pushes the physical limits of the CD format and the emotional limits of The Cosmic Tidal Lock Sound™.</p>",
                     "cues": [
                         {
                             "start": 0,
@@ -1411,7 +1441,8 @@
                             "end": 358,
                             "text": "[Outro — Soft Mathematical Piano Arpeggio Fading into the Void]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 7,
@@ -1699,7 +1730,8 @@
                             "end": 359.5,
                             "text": "[Outro — Relentless Mechanical Drum Machine Ticking to Silence]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 8,
@@ -1967,7 +1999,8 @@
                             "end": 302,
                             "text": "[Outro — Upbeat Drum Beat & Bright Synths Fading into a Warm Hum]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 9,
@@ -2220,7 +2253,8 @@
                             "end": 301,
                             "text": "[Outro — High-Pitched Radar Pings Shutting Down into Silence]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 10,
@@ -2231,7 +2265,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-sanctuary-zero-g/web-mp3/1-10-sanctuary-zero-g.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-sanctuary-zero-g/hq-mp3/1-10-sanctuary-zero-g.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-sanctuary-zero-g/sanctuary-zero-g",
-                    "storyHtml": "<p>The epic 74-minute journey reaches its cinematic conclusion. <em>Sanctuary (Zero-G)</em> pushes the physical limitations of the CD format and the emotional boundaries of The Cosmic Tidal Lock Sound®. </p>\n<p>Serving as the climax to Cassidy's solo orbit, this massive, symphonic track introduces a male vocal into the mix. Representing the intercepted transmission from Ryan's parallel <em>Mile Marker 98</em> orbit, the sibling voices blend and trade lines organically. To simulate the impact of the crash, Ryan's initial transmission is heavily distorted and unintelligible, breaking through the absolute silence of Cassidy's orbit. The album then beautifully closes with the 1990s planetarium narrator bringing the documentary exhibition to an end.</p>",
+                    "storyHtml": "<p>The epic 74-minute journey reaches its cinematic conclusion. <em>Sanctuary (Zero-G)</em> pushes the physical limitations of the CD format and the emotional boundaries of The Cosmic Tidal Lock Sound™. </p>\n<p>Serving as the climax to Cassidy's solo orbit, this massive, symphonic track introduces a male vocal into the mix. Representing the intercepted transmission from Ryan's parallel <em>Mile Marker 98</em> orbit, the sibling voices blend and trade lines organically. To simulate the impact of the crash, Ryan's initial transmission is heavily distorted and unintelligible, breaking through the absolute silence of Cassidy's orbit. The album then beautifully closes with the 1990s planetarium narrator bringing the documentary exhibition to an end.</p>",
                     "cues": [
                         {
                             "start": 0,
@@ -2472,6 +2506,32 @@
                             "start": 317.5,
                             "end": 359,
                             "text": "[Outro — Echoing Piano Line & Electronic Drone Fading to Silence]"
+                        }
+                    ],
+                    "cinemaScenes": [
+                        {
+                            "start": 0,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e001-c003-p001-zero-g-family-hug.jpg",
+                            "alt": "Zero-gravity five-person family embrace inside the U.S.S. Ad Astra observation lounge",
+                            "kicker": "Zero Friction • Leaving Terrestrial Gravity Behind",
+                            "caption": "\"Welcome to the Sanctuary, welcome to the clear\" — Unbuckled in weightless space aboard the U.S.S. Ad Astra, every ache of terrestrial gravity falls away.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 124,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e002-c006-p001-singing-lava-tube-and-cove.jpg",
+                            "alt": "Bioluminescent singing lava tube opening onto a tranquil violet sea cove on Caelum-IV",
+                            "kicker": "Listening to the Planets Sing • Singing Lava Tube",
+                            "caption": "\"While I am in the silence listening to the planets sing\" — Wind and tide hum pure fifths through Caelum-IV's sheltered basaltic sea caves.",
+                            "motion": "float"
+                        },
+                        {
+                            "start": 227,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e002-c007-p001-warm-rain-and-family-stateroom.jpg",
+                            "alt": "Peaceful Family Stateroom aboard the U.S.S. Ad Astra during a warm planetary rainshower",
+                            "kicker": "Planetarium Finale • Safe Inside the Family Stateroom",
+                            "caption": "\"The zero-G is perfect and there is no friction here\" — As warm rain falls across Caelum-IV outside the viewport, all five rest safely under one roof.",
+                            "motion": "pan-right"
                         }
                     ]
                 }
@@ -2742,7 +2802,8 @@
                             "end": 255,
                             "text": "[Outro — Amplifier Feedback Fading into Deep Space]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 2,
@@ -3015,7 +3076,8 @@
                             "end": 360,
                             "text": "[Outro — Chaotic Final Hit & Squealing Amplifier Feedback]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 3,
@@ -3298,7 +3360,8 @@
                             "end": 289,
                             "text": "[Outro — Heavy Guitar Riff & Fading Emergency Klaxons]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 4,
@@ -3561,7 +3624,8 @@
                             "end": 303,
                             "text": "[Outro — Victorious Guitar Chords & Stable Electronic Hum]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 5,
@@ -3853,6 +3917,40 @@
                             "start": 329.5,
                             "end": 359,
                             "text": "[Outro — Heartbeat Monitor Fading into Silence]"
+                        }
+                    ],
+                    "cinemaScenes": [
+                        {
+                            "start": 0,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/e002/c002/p001/star-city-protocol-t10-widescreen.jpg",
+                            "alt": "Inside a sunlit rehabilitation dayroom at Star City General Hospital in Roanoke in December 1990, Ryan O'Connell sits upright in his manual wheelchair wearing a maroon CPI sweatshirt with hands on his push-rims surrounded by Cassidy, Holly holding the navy Protocol T-10 binder, and twin cousins Evan and Tyler",
+                            "kicker": "December 19, 1990 • Star City General Hospital & The Protocol T-10 Circle",
+                            "caption": "\"I've got a crew to lift me, I've got a spotter on the time\" — Seated upright in his manual wheelchair with Cassidy steadying his push-handle, Holly holding the navy Protocol T-10 binder, and twins Evan and Tyler at their shoulders.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 126,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/e004/c002/p001/holly-band-manager-job-shadow.jpg",
+                            "alt": "Holly O'Connell managing the band's 14-page ADA & Sensory Rider and Protocol T-10 timers from her Blacksburg desk",
+                            "kicker": "Protocol T-10 • Four Trained Spotters & The 15-Minute Timer",
+                            "caption": "\"I've got a crew to lift me, I've got a spotter on the time\" — Cassidy, Holly, Tyler, and Evan all train on the Protocol T-10 binder, running silent 15-minute weight-shift and 4-hour care timers so Ryan never stands alone.",
+                            "motion": "float"
+                        },
+                        {
+                            "start": 207,
+                            "src": "https://assets.raggiesoft.com/stardust-engine/images/story/ad-astra/band-ready.jpg",
+                            "alt": "Ryan seated strong at center deck in his manual wheelchair with electric guitar while Cassidy rests a steady hand on his shoulder",
+                            "kicker": "First Wheelchair Laps to Center Stage • The Engine Still Roars",
+                            "caption": "\"I'm learning how to fly it in the middle of the night! / But the engine still roars!\" — Propelling his own push-rims with full upper-body independence, Ryan reclaims his guitar and his stage.",
+                            "motion": "pan-right"
+                        },
+                        {
+                            "start": 283,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/aubrie/e008/c004/p004/roche-limit-twin-moons-touchdown.jpg",
+                            "alt": "Twin moons glowing above The Crucible stage during the Mile Marker 98 suite",
+                            "kicker": "Pushing Through the Fire • Triumph Over Mile Marker 98",
+                            "caption": "\"But I'm pushing through the fire and I'm pushing through the gloom\" — What black ice on Interstate 81 tried to shatter becomes an unstoppable family orbital mission.",
+                            "motion": "pull-out"
                         }
                     ]
                 },
@@ -4156,6 +4254,32 @@
                             "start": 345.5,
                             "end": 359,
                             "text": "[Outro — Clean Chorus Guitar Fading into the Medical Bay]"
+                        }
+                    ],
+                    "cinemaScenes": [
+                        {
+                            "start": 0,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/e002/c002/p001/star-city-protocol-t10-widescreen.jpg",
+                            "alt": "Inside a sunlit rehabilitation dayroom at Star City General Hospital in Roanoke in December 1990, Ryan O'Connell sits upright in his manual wheelchair wearing a maroon CPI sweatshirt with hands on his push-rims surrounded by Cassidy, Holly holding the navy Protocol T-10 binder, and twin cousins Evan and Tyler",
+                            "kicker": "December 19, 1990 • Star City General Hospital & The Protocol T-10 Circle",
+                            "caption": "\"I've got a crew to lift me, I've got a spotter on the time\" — Seated upright in his manual wheelchair with Cassidy steadying his push-handle, Holly holding the navy Protocol T-10 binder, and twins Evan and Tyler at their shoulders.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 133,
+                            "src": "https://assets.raggiesoft.com/stardust-engine/images/band-members/family-portraits/artist-header.jpg",
+                            "alt": "Holly and Cassidy embracing Ryan from both sides inside their warm Blacksburg studio",
+                            "kicker": "The Three-Sibling Guardrail Protocol",
+                            "caption": "\"You wrapped your arms around the damage to protect! / You are the Anchor's Hold!\" — Flanking Ryan on left and right, Holly and Cassidy form human bed rails and lifelong guardians of his peace.",
+                            "motion": "float"
+                        },
+                        {
+                            "start": 254,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/e007/c001/p001/valley-regional-scr-commuter-train.jpg",
+                            "alt": "Ryan propelling his wheelchair forward while Cassidy walks behind holding his rear push-handles alongside Holly, Evan, and Tyler",
+                            "kicker": "Surviving Because Nobody Let Go",
+                            "caption": "\"I'm surviving the crash because you wouldn't let me go\" — Years later, Ryan powers the wheels while Cassidy steadies her step on his rear push-handles—two survivors moving as one.",
+                            "motion": "pan-right"
                         }
                     ]
                 },
@@ -4470,7 +4594,8 @@
                             "end": 359.5,
                             "text": "[Outro — Sustained Heavy Guitars & Icy Synths]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 8,
@@ -4748,7 +4873,8 @@
                             "end": 360,
                             "text": "[Outro — Acoustic Guitar Pattern Coming to a Controlled Stop]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 9,
@@ -5026,7 +5152,8 @@
                             "end": 330,
                             "text": "[Outro — Heavy Band Hit & Amplifier Feedback]"
                         }
-                    ]
+                    ],
+                    "cinemaScenes": []
                 },
                 {
                     "number": 10,
@@ -5308,6 +5435,32 @@
                             "start": 313,
                             "end": 324.8,
                             "text": "[Outro — Final Triumph Chord & Synthesizer Fade]"
+                        }
+                    ],
+                    "cinemaScenes": [
+                        {
+                            "start": 0,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/aubrie/e008/c004/p004/roche-limit-twin-moons-touchdown.jpg",
+                            "alt": "Twin moons projection illuminating Ryan, Cassidy, Evan, and Tyler onstage inside The Crucible during Twin Moons: Touchdown",
+                            "kicker": "February 1991 • Coming Home From Star City General to Progress Street NE",
+                            "caption": "\"Twin Moons! Listen to the heavy sound! / The Engine and the Anchor locking into the groove\" — Eight weeks of inpatient rehab end with all five rolling back across the zero-threshold ramp on Progress Street NE.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 143,
+                            "src": "https://assets.raggiesoft.com/stardust-engine/images/story/ad-astra/harmonic-velocity.jpg",
+                            "alt": "All four musicians of The Stardust Engine locked into an arena-rock groove before a cosmic nebula",
+                            "kicker": "Equal Gravity • Locking Back Into the 1980s Groove",
+                            "caption": "\"The gravity is equal, the orbital is done / No more floating in the freezing unknown!\" — Lowered keyboard stands, locked drum pocket, and twin-cousin bass thunder welcome Ryan back to full volume.",
+                            "motion": "float"
+                        },
+                        {
+                            "start": 233,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/e001-c001-p001-caelum-iv-landing.jpg",
+                            "alt": "Open aft cargo ramp touching down onto solid new-world ground under ringed skies",
+                            "kicker": "Simulation Concluded • Touchdown on Solid Ground",
+                            "caption": "\"We're touching down exactly where the atmosphere bends!\" — The planetarium suite lands safely in permanent family sanctuary.",
+                            "motion": "pan-right"
                         }
                     ]
                 }

@@ -53,7 +53,7 @@ final class Router
             $path === '/' => new Page(
                 template: 'lobby',
                 title: 'Engine Room Records Planetarium',
-                description: 'Now showing: the Twin Moons double feature. Two full-dome shows by The Stardust Engine, Sanctuary (Zero-G) and Mile Marker 98.',
+                description: 'Now showing online: the Twin Moons Story Cinema™ double feature (Work in Progress) by The Stardust Engine — Sanctuary (Zero-G) and Mile Marker 98.',
                 path: '/',
                 navKey: 'lobby',
                 vars: ['shows' => $this->catalog->all()],
@@ -105,11 +105,11 @@ final class Router
                 vars: ['sky' => SkyTonight::forBlacksburg(new \DateTimeImmutable('now')), 'catalog' => $this->catalog],
             ),
 
-            // ---------------- Plan Your Visit -------------------------------
+            // ---------------- Inside the Story Dome -------------------------
             $path === '/visit' => new Page(
                 template: 'visit',
-                title: 'Plan Your Visit · Engine Room Records Planetarium',
-                description: 'Find the dome inside the Engine Room Records building in Blacksburg, Virginia: step-free entry, wheelchair seating and comfort showings.',
+                title: 'Inside the Story Dome · Engine Room Records Planetarium',
+                description: 'Tour the fictional Blacksburg dome from The Stardust Engine story world: its seating chart, barrier-free design and online comfort settings.',
                 path: '/visit',
                 navKey: 'visit',
             ),
@@ -118,7 +118,7 @@ final class Router
             $path === '/behind-the-dome' => new Page(
                 template: 'behind-the-dome',
                 title: 'Behind the Dome · Engine Room Records Planetarium',
-                description: 'The copper dome, the star projector and the choral gallery: how the Engine Room Records Planetarium came to be in 2003.',
+                description: 'In the story of The Stardust Engine: how the fictional copper dome, star projector and choral gallery came together in October 2003.',
                 path: '/behind-the-dome',
                 navKey: 'behind-the-dome',
             ),

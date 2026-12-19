@@ -529,7 +529,25 @@ html.wa-dark .lobby-section--alt { background: rgba(15, 22, 40, 0.75); }
   font-family: var(--pl-font-display);
 }
 .chapter-main { flex: 1 1 auto; min-width: 0; }
+.chapter-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; }
 .chapter-title { margin: 0; font-size: 1.1rem; }
+.chapter-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-2);
+  color: var(--pl-accent);
+}
+.chapter-stage-pill--building {
+  border-style: dashed;
+  color: var(--pl-muted);
+}
 .chapter-quote { margin: 0.15rem 0 0; color: var(--pl-muted); font-style: italic; font-size: 0.95rem; }
 .chapter-time { color: var(--pl-muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
 .chapter-story { margin: 0.6rem 0 0 3.2rem; }
@@ -556,6 +574,7 @@ html.wa-dark .lobby-section--alt { background: rgba(15, 22, 40, 0.75); }
    8. THE DOME THEATER
    ========================================================================== */
 .dome-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.dome-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 .dome-title { margin: 0; }
 
 /* The stage: a wide frame with a domed (rounded) top edge. The two-part
@@ -900,17 +919,39 @@ html.wa-dark .lobby-section--alt { background: rgba(15, 22, 40, 0.75); }
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 7% 1.25rem 5%;
+  padding: 6.5% 1.25rem 5%;
+}
+.dome-playing-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
 }
 .dome-chapter-label {
   margin: 0;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: rgba(8, 12, 24, 0.65);
+  background: rgba(8, 12, 24, 0.72);
   color: var(--pl-gold);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+}
+.dome-wip-pill {
+  margin: 0;
+  padding: 0.22rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(10, 15, 30, 0.72);
+  border: 1px solid rgba(242, 196, 109, 0.38);
+  color: #f4e6c6;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.dome-wip-pill.is-building {
+  background: rgba(48, 28, 8, 0.84);
+  border: 1px dashed rgba(251, 191, 36, 0.75);
+  color: #fde68a;
 }
 .dome-lyric {
   margin: 0;
@@ -965,8 +1006,30 @@ html.wa-dark .lobby-section--alt { background: rgba(15, 22, 40, 0.75); }
 .dome-note-chapter { font-weight: 700; margin-bottom: 0.25rem; }
 .dome-note-kicker { font-size: 0.8rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pl-accent); margin-bottom: 0.35rem; }
 .dome-note-text { color: var(--pl-muted); margin: 0; }
-.dc-cinema { color: var(--pl-accent); font-size: 0.85rem; opacity: 0.85; }
-.dome-chapters a[aria-current="true"] .dc-cinema { color: inherit; opacity: 1; }
+.dc-cinema, .dc-building {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dc-cinema {
+  color: var(--pl-accent);
+  background: var(--wa-color-brand-fill-quiet);
+}
+.dc-building {
+  color: var(--pl-muted);
+  border: 1px dashed var(--pl-border);
+}
+.dome-chapters a[aria-current="true"] .dc-cinema,
+.dome-chapters a[aria-current="true"] .dc-building {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+}
 .dome-chapters ol { list-style: none; margin: 0; padding: 0; }
 .dome-chapters a {
   display: flex;
@@ -1254,6 +1317,7 @@ html.wa-dark .legend-swatch--wheelchair { background: #6ea0ff; }
   .chapter-row { flex-wrap: wrap; }
   .chapter-story, .chapter-flag { margin-left: 0; }
   .dome-stage { aspect-ratio: 3 / 4; border-radius: 46% 46% 16px 16px / 26% 26% 16px 16px; }
+  .dc-badge-text { display: none; }
   .scene-planet { width: 52%; }
   .scene-orbit { width: 88%; }
   .scene-ring { width: 80%; }

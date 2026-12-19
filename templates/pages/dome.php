@@ -65,17 +65,27 @@ $domeData = [
     ], $show->tracks),
 ];
 $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
+$listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-' . $show->id->value;
 ?>
 <section class="dome" data-dome aria-labelledby="dome-title">
   <header class="dome-heading">
     <div>
-      <p class="dome-eyebrow"><wa-icon name="circle-play" aria-hidden="true"></wa-icon> The Dome Theater &middot; <?= $e($show->showLabel) ?></p>
+      <p class="dome-eyebrow">
+        <span><wa-icon name="circle-play" aria-hidden="true"></wa-icon> The Dome Theater &middot; <?= $e($show->showLabel) ?></span>
+        <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
+      </p>
       <h1 id="dome-title" class="dome-title"><?= $e($show->title) ?></h1>
     </div>
-    <wa-button appearance="plain" href="<?= $e($show->url) ?>">
-      <wa-icon slot="start" name="book-open" aria-hidden="true"></wa-icon>
-      Read the program
-    </wa-button>
+    <div class="dome-heading-actions">
+      <wa-button appearance="outlined" size="small" href="<?= $e($listeningRoomFeatureUrl) ?>">
+        <wa-icon slot="start" name="headphones" aria-hidden="true"></wa-icon>
+        Open in The Listening Room
+      </wa-button>
+      <wa-button appearance="plain" size="small" href="<?= $e($show->url) ?>">
+        <wa-icon slot="start" name="book-open" aria-hidden="true"></wa-icon>
+        Read the program
+      </wa-button>
+    </div>
   </header>
 
   <!-- THE STAGE: the round "dome" where scenes, lyrics and house lights live. -->
@@ -109,9 +119,12 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
         <p class="dome-small">About <?= $e($show->runtimeLabel) ?> &middot; 10 chapters &middot; Sound on</p>
       </div>
 
-      <!-- 2. During the show: chapter label and the current lyric line. -->
+      <!-- 2. During the show: chapter label, WIP/Dome status pill, and current lyric line. -->
       <div class="dome-panel dome-panel--playing" data-panel="playing" hidden>
-        <p class="dome-chapter-label" data-dome-chapter-label>Chapter <?= $startChapter ?></p>
+        <div class="dome-playing-top">
+          <p class="dome-chapter-label" data-dome-chapter-label>Chapter <?= $startChapter ?></p>
+          <p class="dome-wip-pill" data-dome-wip-pill>Story Cinema™ &middot; Work in Progress</p>
+        </div>
         <p class="dome-lyric" data-dome-lyric aria-live="off"></p>
       </div>
 
@@ -198,7 +211,9 @@ $firstScene = $scenes[$startChapter]['kind'] ?? 'deep-field';
               <span class="dc-num"><?= $track->number ?></span>
               <span class="dc-title"><?= $e($track->title) ?></span>
               <?php if ($hasCinema): ?>
-                <span class="dc-cinema" title="Includes Story Cinema™ scenes"><wa-icon name="film" aria-hidden="true"></wa-icon><span class="visually-hidden"> (Story Cinema™ scenes included)</span></span>
+                <span class="dc-cinema" title="Includes Story Cinema™ widescreen scenes (Work in Progress)"><wa-icon name="film" aria-hidden="true"></wa-icon> <span class="dc-badge-text">Story Cinema™</span></span>
+              <?php else: ?>
+                <span class="dc-building" title="Story Cinema™ scene being built — showing Dome Theater orbital preview"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> <span class="dc-badge-text">Dome Preview &middot; Being Built</span></span>
               <?php endif; ?>
               <span class="dc-time"><?= $e($track->duration) ?></span>
             </a>

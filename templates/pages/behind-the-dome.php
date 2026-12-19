@@ -30,17 +30,17 @@ $e = View::e(...);
   </wa-breadcrumb>
 
   <header class="content-header">
-    <p class="content-eyebrow"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> Your Visit</p>
+    <p class="content-eyebrow"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> Inside the Story &middot; Fictional Architecture</p>
     <h1>Behind the Dome</h1>
-    <p class="content-lede">A planetarium built by a band, for a pair of albums that were always meant to be seen as well as heard.</p>
+    <p class="content-lede">In the fictional story world of <em>The Stardust Engine</em>, the band imagined a copper-domed planetarium for a pair of albums that were always meant to be seen as well as heard.</p>
   </header>
 
   <section class="story-block" aria-labelledby="building-title">
-    <img src="<?= $e(PL_IMAGE_BASE) ?>/fortress-exterior-twilight.jpg" alt="The Engine Room Records building at dusk, its copper dome glowing above two stories of brick and gray stone, backed by a wooded quarry cliff." width="1344" height="756" loading="lazy">
+    <img src="<?= $e(PL_IMAGE_BASE) ?>/fortress-exterior-twilight.jpg" alt="Story illustration of the fictional Engine Room Records building at dusk, its copper dome glowing above two stories of brick and gray stone, backed by a wooded quarry cliff." width="1344" height="756" loading="lazy">
     <div>
-      <h2 id="building-title" class="section-title"><wa-icon name="building" aria-hidden="true"></wa-icon> A dome on the roof</h2>
-      <p>The Planetarium sits inside the Engine Room Records building on Industrial Park Road in Blacksburg, the band's home base, built against an old limestone quarry hillside. The copper dome rises over the building's soundstage wing, and its entrance opens straight off the parking lot with no steps at all.</p>
-      <p>The dome opened on October 10, 2003, the same day The Stardust Engine released both Twin Moons albums, while the rest of the building was still being finished around it.</p>
+      <h2 id="building-title" class="section-title"><wa-icon name="building" aria-hidden="true"></wa-icon> A dome on the roof (in the story)</h2>
+      <p>In our story universe, the Planetarium crowns the soundstage wing of the band's fictional Engine Room Records headquarters on Industrial Park Road in Blacksburg, imagined beside an old limestone quarry hillside. Its copper dome rises above brick and stone, with a zero-step vestibule leading straight into the circular theater.</p>
+      <p>Within the story timeline, the dome opened on October 10, 2003 &mdash; the same day The Stardust Engine released both Twin Moons albums &mdash; while the rest of their fictional studio complex was still taking shape around it. Today, the entire dome lives online right here and in The Listening Room.</p>
     </div>
   </section>
 
@@ -66,7 +66,7 @@ $e = View::e(...);
     <div>
       <h2 id="access-title" class="section-title"><wa-icon name="universal-access" aria-hidden="true"></wa-icon> Every seat, every guest</h2>
       <p>The band builds everything to work for everyone, including themselves. The front row holds wheelchair spaces beside companion seats, the aisles are wide and level, and lyrics appear on the dome for every song.</p>
-      <p><a href="/visit">Plan your visit</a></p>
+      <p><a href="/visit">Explore the fictional dome floor plan</a></p>
     </div>
   </section>
 

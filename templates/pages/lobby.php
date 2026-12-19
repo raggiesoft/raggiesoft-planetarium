@@ -34,17 +34,17 @@ $e = View::e(...);
        width="1344" height="756" fetchpriority="high">
   <div class="lobby-hero-shade" aria-hidden="true"></div>
   <div class="lobby-hero-copy">
-    <p class="lobby-eyebrow"><wa-icon name="stars" aria-hidden="true"></wa-icon> Now Showing</p>
+    <p class="lobby-eyebrow"><wa-icon name="stars" aria-hidden="true"></wa-icon> Now Showing Online &middot; Story Cinema™ Work in Progress</p>
     <h1 id="lobby-title">The Twin Moons Double Feature</h1>
-    <p class="lobby-lede">Two full-dome shows by The Stardust Engine, made to be watched in order. First, drift through Cassidy's weightless orbit. Then ride with Ryan on the long road home.</p>
+    <p class="lobby-lede">Step inside the fictional dome theater from the story world of <em>The Stardust Engine</em>. Watch both full-dome shows in order &mdash; first drifting through Cassidy's weightless orbit, then riding with Ryan on the long road home.</p>
     <div class="lobby-actions">
       <wa-button variant="brand" size="large" href="/dome/sanctuary-zero-g">
         <wa-icon slot="start" name="circle-play" aria-hidden="true"></wa-icon>
         Begin with Show 1
       </wa-button>
       <wa-button appearance="outlined" size="large" href="/visit" class="lobby-secondary">
-        <wa-icon slot="start" name="ticket" aria-hidden="true"></wa-icon>
-        Plan your visit
+        <wa-icon slot="start" name="compass" aria-hidden="true"></wa-icon>
+        Inside the story dome
       </wa-button>
     </div>
   </div>
@@ -53,8 +53,8 @@ $e = View::e(...);
 <!-- MARQUEE: the two shows as ticket stubs. -->
 <section id="now-showing" class="lobby-section" aria-labelledby="now-showing-title">
   <div class="lobby-wrap">
-    <h2 id="now-showing-title" class="section-title"><wa-icon name="film" aria-hidden="true"></wa-icon> Tonight in the Dome</h2>
-    <p class="section-lede">Each show runs about 55 minutes and plays all ten chapters straight through, with the lyrics shown overhead.</p>
+    <h2 id="now-showing-title" class="section-title"><wa-icon name="film" aria-hidden="true"></wa-icon> Tonight in the Online Dome</h2>
+    <p class="section-lede">Each show runs about 55 minutes and plays all ten chapters straight through with synchronized lyrics overhead. Both features are currently screening as a <strong>Story Cinema™ Work in Progress</strong> &mdash; projecting completed widescreen scenes alongside our live Dome Theater orbital preview for chapters still being built.</p>
 
     <div class="ticket-grid">
       <?php foreach ($shows as $show): ?>
@@ -65,6 +65,7 @@ $e = View::e(...);
           <div class="ticket-body">
             <div class="ticket-badges">
               <wa-badge variant="brand"><?= $e($show->showLabel) ?></wa-badge>
+              <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
               <wa-badge variant="neutral" appearance="outlined"><?= $e($show->watchNote) ?></wa-badge>
               <wa-badge variant="neutral" appearance="outlined"><?= $e($show->moon) ?></wa-badge>
             </div>
@@ -131,9 +132,9 @@ $e = View::e(...);
         <span class="explore-text">Tidal locks, the Roche limit and more: the space science in the songs.</span>
       </a>
       <a class="explore-card" href="/visit">
-        <wa-icon name="wheelchair-move" family="duotone" aria-hidden="true"></wa-icon>
-        <span class="explore-title">Plan Your Visit</span>
-        <span class="explore-text">Step-free entry, front-row wheelchair spaces and comfort showings.</span>
+        <wa-icon name="compass" family="duotone" aria-hidden="true"></wa-icon>
+        <span class="explore-title">Inside the Story Dome</span>
+        <span class="explore-text">Tour the fictional dome's floor plan, front-row wheelchair bays and comfort design.</span>
       </a>
       <a class="explore-card" href="/behind-the-dome">
         <wa-icon name="planet-ringed" family="duotone" aria-hidden="true"></wa-icon>

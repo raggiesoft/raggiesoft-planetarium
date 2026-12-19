@@ -26,6 +26,7 @@
 
 declare(strict_types=1);
 
+use Planetarium\DomeScenes;
 use Planetarium\ShowId;
 use Planetarium\View;
 
@@ -33,6 +34,7 @@ use Planetarium\View;
 /** @var Planetarium\Show|null $next */
 /** @var Planetarium\Show|null $previous */
 $e = View::e(...);
+$listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-' . $show->id->value;
 ?>
 <article class="program">
   <!-- Breadcrumb trail: shows where this page sits in the site. -->
@@ -47,6 +49,7 @@ $e = View::e(...);
     <div class="program-intro">
       <p class="program-eyebrow">
         <wa-badge variant="brand"><?= $e($show->showLabel) ?></wa-badge>
+        <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
         <wa-badge variant="neutral" appearance="outlined"><?= $e($show->watchNote) ?></wa-badge>
         <wa-badge variant="neutral" appearance="outlined"><?= $e($show->moon) ?></wa-badge>
       </p>
@@ -64,9 +67,13 @@ $e = View::e(...);
           <wa-icon slot="start" name="circle-play" aria-hidden="true"></wa-icon>
           Watch in the Dome Theater
         </wa-button>
-        <wa-button appearance="outlined" href="<?= $e($show->listenUrl) ?>">
+        <wa-button appearance="outlined" href="<?= $e($listeningRoomFeatureUrl) ?>">
+          <wa-icon slot="start" name="film" aria-hidden="true"></wa-icon>
+          Story Cinema™ in The Listening Room
+        </wa-button>
+        <wa-button appearance="plain" href="<?= $e($show->listenUrl) ?>">
           <wa-icon slot="start" name="headphones" aria-hidden="true"></wa-icon>
-          Album in The Listening Room
+          Album Page
         </wa-button>
       </div>
     </div>
@@ -91,12 +98,21 @@ $e = View::e(...);
   <section class="program-section" aria-labelledby="chapters-title">
     <h2 id="chapters-title" class="section-title"><wa-icon name="list-ol" aria-hidden="true"></wa-icon> The ten chapters</h2>
     <ol class="chapter-list">
-      <?php foreach ($show->tracks as $track): ?>
+      <?php foreach ($show->tracks as $track):
+          $hasCinema = DomeScenes::scenesForChapter($show->id, $track) !== [];
+      ?>
         <li class="chapter<?= $track->number === 7 ? ' chapter--penumbra' : '' ?>">
           <div class="chapter-row">
             <span class="chapter-num" aria-hidden="true"><?= $track->number ?></span>
             <div class="chapter-main">
-              <h3 class="chapter-title"><?= $e($track->title) ?></h3>
+              <div class="chapter-title-row">
+                <h3 class="chapter-title"><?= $e($track->title) ?></h3>
+                <?php if ($hasCinema): ?>
+                  <span class="chapter-stage-pill chapter-stage-pill--cinema"><wa-icon name="film" aria-hidden="true"></wa-icon> Story Cinema™</span>
+                <?php else: ?>
+                  <span class="chapter-stage-pill chapter-stage-pill--building"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> Dome Preview &middot; Scene Being Built</span>
+                <?php endif; ?>
+              </div>
               <?php if ($track->firstLyric() !== ''): ?>
                 <p class="chapter-quote">&ldquo;<?= $e($track->firstLyric()) ?>&rdquo;</p>
               <?php endif; ?>

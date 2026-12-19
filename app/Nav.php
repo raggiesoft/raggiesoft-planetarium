@@ -58,9 +58,9 @@ final class Nav
                 ],
             ],
             [
-                'heading' => 'Your Visit',
+                'heading' => 'Inside the Story',
                 'items' => [
-                    ['key' => 'visit', 'href' => '/visit', 'label' => 'Plan Your Visit', 'icon' => 'ticket'],
+                    ['key' => 'visit', 'href' => '/visit', 'label' => 'Inside the Story Dome', 'icon' => 'compass'],
                     ['key' => 'behind-the-dome', 'href' => '/behind-the-dome', 'label' => 'Behind the Dome', 'icon' => 'planet-ringed'],
                 ],
             ],
@@ -77,7 +77,7 @@ final class Nav
             ['key' => 'shows', 'href' => '/#now-showing', 'label' => 'Now Showing'],
             ['key' => 'tonight', 'href' => '/tonight', 'label' => 'Tonight\'s Sky'],
             ['key' => 'star-guide', 'href' => '/star-guide', 'label' => 'Star Guide'],
-            ['key' => 'visit', 'href' => '/visit', 'label' => 'Visit'],
+            ['key' => 'visit', 'href' => '/visit', 'label' => 'Story Dome'],
         ];
     }
 }

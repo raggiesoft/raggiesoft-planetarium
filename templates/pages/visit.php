@@ -1,20 +1,23 @@
 <?php
 /**
  * ============================================================================
- * templates/pages/visit.php  (Plan Your Visit — Getting There & Getting In)
+ * templates/pages/visit.php  (Inside the Story Dome — Fictional Venue Tour)
  * ============================================================================
  *
  * PLAIN-ENGLISH OVERVIEW (100-LEVEL INTRO):
  *   What is this page?
- *     The Planetarium's visitor information, told from inside the story:
- *     where the dome is, how the seating works, and the accessibility and
- *     comfort features built in from day one. (The building and its people
- *     are fictional; the footer says so on every page.)
+ *     An online tour of the fictional Engine Room Records Planetarium from the
+ *     story world of The Stardust Engine. Because Blacksburg, Virginia and
+ *     Industrial Park Road are real-world locations, this page states clearly
+ *     right at the top (never buried in the footer alone!) that the building
+ *     and dome exist only inside our fictional story universe and are
+ *     experienced online right here and in The Listening Room.
  *
  *   What draws the seating chart?
- *     `Planetarium\SeatingChart::svg()` builds the chart on the server using
- *     a little trigonometry. Every fact in the drawing is ALSO written in the
- *     legend list beside it, so nobody has to rely on the picture alone.
+ *     `Planetarium\SeatingChart::svg()` builds the circular floor plan on the
+ *     server using basic trigonometry (`cos()` and `sin()`). Every detail in
+ *     the drawing is ALSO written in the plain-text legend list beside it, so
+ *     nobody has to rely on the picture alone.
  * ============================================================================
  */
 
@@ -28,83 +31,82 @@ $e = View::e(...);
 <article class="content-page">
   <wa-breadcrumb class="page-breadcrumb" aria-label="Breadcrumb">
     <wa-breadcrumb-item href="/">Lobby</wa-breadcrumb-item>
-    <wa-breadcrumb-item>Plan Your Visit</wa-breadcrumb-item>
+    <wa-breadcrumb-item>Inside the Story Dome</wa-breadcrumb-item>
   </wa-breadcrumb>
 
   <header class="content-header">
-    <p class="content-eyebrow"><wa-icon name="ticket" aria-hidden="true"></wa-icon> Your Visit</p>
-    <h1>Plan Your Visit</h1>
-    <p class="content-lede">Everyone is welcome under the dome. Here's how to find us, where to sit, and how we make every show comfortable.</p>
+    <p class="content-eyebrow"><wa-icon name="compass" aria-hidden="true"></wa-icon> Fictional Story Venue &middot; Online Tour</p>
+    <h1>Inside the Story Dome</h1>
+    <p class="content-lede">In the fictional world of <em>The Stardust Engine</em>, the band built a copper-domed theater so everyone could experience the Twin Moons double feature together. There is no physical building in Blacksburg to travel to &mdash; the entire dome theater plays online right here and in The Listening Room.</p>
   </header>
 
   <wa-callout variant="brand" class="visit-online">
-    <wa-icon slot="icon" name="circle-play" aria-hidden="true"></wa-icon>
-    <strong>The Dome Theater is open right here, any time.</strong> Both shows play in full on this website, with lyrics on the dome and comfort settings built in. <a href="/dome/sanctuary-zero-g">Take your seat for Show 1</a>.
+    <wa-icon slot="icon" name="book-open" aria-hidden="true"></wa-icon>
+    <strong>A fictional setting you can watch from anywhere.</strong> While Blacksburg, Virginia and Industrial Park Road exist in real life, the Engine Room Records headquarters and its copper-domed Planetarium are purely fictional places from our story universe. Take your seat online any time: <a href="/dome/sanctuary-zero-g">watch Show 1 here</a> or <a href="https://music.raggiesoft.com/story-cinema">open Story Cinema™ in The Listening Room</a>.
   </wa-callout>
 
   <section class="content-section visit-where" aria-labelledby="where-title">
     <div>
-      <h2 id="where-title" class="section-title"><wa-icon name="location-dot" aria-hidden="true"></wa-icon> Finding the dome</h2>
-      <p>The Planetarium is part of the Engine Room Records building on Industrial Park Road in Blacksburg, Virginia, tucked against the wooded quarry hillside. Look for the copper dome rising above the brick and stone, and the lit canopy marked <em>Engine Room Records Planetarium</em>.</p>
-      <p>The entrance is step-free from the parking lot, through a level vestibule straight into the theater.</p>
+      <h2 id="where-title" class="section-title"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> Where the dome sits in the story</h2>
+      <p>In the novels and album lore of <em>The Stardust Engine</em>, the Planetarium crowns the soundstage wing of the band's imagined Engine Room Records headquarters on Industrial Park Road in Blacksburg, tucked beside a fictional limestone quarry hillside. In the story timeline, its copper dome and lit canopy first welcomed guests on October 10, 2003 &mdash; the day both Twin Moons albums premiered.</p>
+      <p>Because lead guitarist Ryan O'Connell uses a manual wheelchair and lead vocalist Cassidy O'Connell uses his rear push-handles as a rolling support, the band's story headquarters was imagined from the first sketch with level entryways and wide, step-free paths straight into the circular theater.</p>
     </div>
-    <img src="<?= $e(PL_IMAGE_BASE) ?>/fortress-exterior-twilight.jpg" alt="Visitors, including a guest using a wheelchair, crossing the parking lot toward the lit planetarium canopy of the Engine Room Records building at dusk." width="1344" height="756" loading="lazy">
+    <img src="<?= $e(PL_IMAGE_BASE) ?>/fortress-exterior-twilight.jpg" alt="Story illustration of the fictional Engine Room Records building at dusk, showing guests, including a visitor using a wheelchair, approaching the lit planetarium canopy beneath the copper dome." width="1344" height="756" loading="lazy">
   </section>
 
   <section class="content-section" aria-labelledby="seating-title">
-    <h2 id="seating-title" class="section-title"><wa-icon name="loveseat" aria-hidden="true"></wa-icon> Seating under the dome</h2>
+    <h2 id="seating-title" class="section-title"><wa-icon name="loveseat" aria-hidden="true"></wa-icon> Floor plan of the fictional dome</h2>
     <div class="visit-seating">
       <div class="visit-chart">
         <?= SeatingChart::svg() ?>
       </div>
       <div class="visit-legend">
         <ul class="legend-list">
-          <li><span class="legend-swatch legend-swatch--seat" aria-hidden="true"></span> Reclining theater seats in four curved rows</li>
-          <li><span class="legend-swatch legend-swatch--wheelchair" aria-hidden="true"></span> Wheelchair spaces in the front row, closest to the entrance</li>
-          <li><span class="legend-swatch legend-swatch--companion" aria-hidden="true"></span> A companion seat beside every wheelchair space</li>
-          <li><span class="legend-swatch legend-swatch--projector" aria-hidden="true"></span> The star projector at the center of the dome</li>
-          <li><span class="legend-swatch legend-swatch--gallery" aria-hidden="true"></span> The choral gallery along the back wall</li>
+          <li><span class="legend-swatch legend-swatch--seat" aria-hidden="true"></span> Reclining theater seats arranged in four curved rows</li>
+          <li><span class="legend-swatch legend-swatch--wheelchair" aria-hidden="true"></span> Front-row wheelchair spaces closest to the level vestibule</li>
+          <li><span class="legend-swatch legend-swatch--companion" aria-hidden="true"></span> A companion seat right beside every wheelchair space</li>
+          <li><span class="legend-swatch legend-swatch--projector" aria-hidden="true"></span> The brass star projector at the center of the room</li>
+          <li><span class="legend-swatch legend-swatch--gallery" aria-hidden="true"></span> The tiered wooden choral gallery along the back wall</li>
         </ul>
-        <p>Every seat looks up at the full dome, so there's no bad seat in the house. The front row gives the easiest way in and out.</p>
+        <p>In the story's sixty-foot dome, every seat reclines toward the same overhead sky so the band, choir, and audience share one horizon together.</p>
       </div>
     </div>
   </section>
 
   <section class="content-section" aria-labelledby="access-title">
-    <h2 id="access-title" class="section-title"><wa-icon name="universal-access" aria-hidden="true"></wa-icon> Built for everyone</h2>
-    <p>The Stardust Engine designed this dome to work for everyone in the band and in the audience. Accessibility was planned from the first blueprint, not added later.</p>
+    <h2 id="access-title" class="section-title"><wa-icon name="universal-access" aria-hidden="true"></wa-icon> Story design, brought to your screen</h2>
+    <p>Every comfort detail the band imagined for their fictional Blacksburg dome is built directly into this online theater so you can tailor the screening at home.</p>
     <div class="feature-grid">
       <div class="feature">
-        <wa-icon name="wheelchair-move" family="duotone" aria-hidden="true"></wa-icon>
-        <h3>Step-free from curb to seat</h3>
-        <p>Level paths, a zero-step entrance and front-row wheelchair spaces with companion seating.</p>
-      </div>
-      <div class="feature">
         <wa-icon name="closed-captioning" family="duotone" aria-hidden="true"></wa-icon>
-        <h3>Lyrics on the dome</h3>
-        <p>Every song's words appear overhead as they're sung, for every show.</p>
+        <h3>Lyrics overhead on every song</h3>
+        <p>Every chapter projects synchronized words across the dome as they are sung, with an optional switch for spoken screen-reader announcements.</p>
       </div>
       <div class="feature">
         <wa-icon name="lightbulb" family="duotone" aria-hidden="true"></wa-icon>
-        <h3>Comfort showings</h3>
-        <p>The house lights stay partly up, the sound is a little softer, and you're free to move, stim or step out at any time.</p>
+        <h3>Comfort house-lights switch</h3>
+        <p>Turn on "Keep the house lights partly up" in the Dome Theater whenever you prefer a softly lit room instead of full darkness.</p>
       </div>
       <div class="feature">
-        <wa-icon name="ear-listen" family="duotone" aria-hidden="true"></wa-icon>
-        <h3>Assistive listening</h3>
-        <p>Headsets that send the show's sound straight to your ears, free at the door.</p>
+        <wa-icon name="eye" family="duotone" aria-hidden="true"></wa-icon>
+        <h3>Calm motion, zero strobing</h3>
+        <p>Story Cinema™ camera movements glide gently without flashing lights, and automatically hold still when your device asks for reduced motion.</p>
+      </div>
+      <div class="feature">
+        <wa-icon name="headphones" family="duotone" aria-hidden="true"></wa-icon>
+        <h3>Watch here or in The Listening Room</h3>
+        <p>Both Work-in-Progress Story Cinema™ features play in the Dome Theater here and inside The Listening Room's widescreen stage.</p>
       </div>
     </div>
-    <p class="sky-small">On this website, the Dome Theater's "Keep the house lights partly up" switch recreates a comfort showing at home.</p>
   </section>
 
   <section class="content-section" aria-labelledby="tips-title">
-    <h2 id="tips-title" class="section-title"><wa-icon name="clipboard-list-check" aria-hidden="true"></wa-icon> Before the lights go down</h2>
+    <h2 id="tips-title" class="section-title"><wa-icon name="moon-stars" aria-hidden="true"></wa-icon> Enjoying the double feature at home</h2>
     <ul class="tips-list">
-      <li><wa-icon name="clock" aria-hidden="true"></wa-icon> Arrive about ten minutes early so your eyes can settle before the dome goes dark.</li>
-      <li><wa-icon name="mobile-notch" aria-hidden="true"></wa-icon> Please silence your phone. Even a dim screen glows brightly under a dark dome.</li>
-      <li><wa-icon name="moon-stars" aria-hidden="true"></wa-icon> Seeing both shows? Watch Show 1 first. The end of Sanctuary (Zero-G) leads straight into Mile Marker 98.</li>
-      <li><wa-icon name="bag-shopping" aria-hidden="true"></wa-icon> And when the house lights come back up, don't forget your personal belongings.</li>
+      <li><wa-icon name="circle-play" aria-hidden="true"></wa-icon> Watch Show 1 (<em>Sanctuary [Zero-G]</em>) before Show 2 (<em>Mile Marker 98</em>) &mdash; the distress call at the end of Show 1 leads directly into Show 2's opening orbit.</li>
+      <li><wa-icon name="film" aria-hidden="true"></wa-icon> Both shows are currently playing as a <strong>Story Cinema™ Work in Progress</strong>: finished widescreen chapters project inside the dome today, while chapters still in production display our animated Dome Theater projector preview.</li>
+      <li><wa-icon name="telescope" aria-hidden="true"></wa-icon> Curious about what is actually overhead tonight? Visit <a href="/tonight">Tonight's Sky</a> for real-time moon phase and twilight calculations.</li>
+      <li><wa-icon name="microphone-lines" aria-hidden="true"></wa-icon> Stay through the final piano notes of chapter ten for the Planetarium Narrator's curtain call as the virtual house lights warm back up.</li>
     </ul>
   </section>
 </article>

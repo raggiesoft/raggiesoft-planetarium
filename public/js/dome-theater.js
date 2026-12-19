@@ -51,6 +51,7 @@
   var stage = $('[data-dome-stage]');
   var lyricEl = $('[data-dome-lyric]');
   var chapterLabel = $('[data-dome-chapter-label]');
+  var wipPill = $('[data-dome-wip-pill]');
   var announcer = $('[data-dome-announcer]');
   var noteChapter = $('[data-dome-note-chapter]');
   var kickerEl = $('[data-dome-kicker]');
@@ -158,15 +159,38 @@
    */
   function syncCinemaScene(time, forceReset) {
     var ch = chapters[current];
-    var list = (prefs['story-cinema'] && ch && ch.cinemaScenes) ? ch.cinemaScenes : [];
+    var hasChapterCinema = Boolean(ch && ch.cinemaScenes && ch.cinemaScenes.length > 0);
+    var list = (prefs['story-cinema'] && hasChapterCinema) ? ch.cinemaScenes : [];
     if (!cinemaWrap || !cinemaImgs[0] || !cinemaImgs[1] || list.length === 0) {
       sceneIndex = -1;
       stage.removeAttribute('data-has-cinema');
       if (cinemaImgs[0]) { cinemaImgs[0].classList.remove('is-visible'); }
       if (cinemaImgs[1]) { cinemaImgs[1].classList.remove('is-visible'); }
-      if (kickerEl) { kickerEl.hidden = true; kickerEl.textContent = ''; }
+      if (wipPill) {
+        if (!hasChapterCinema) {
+          wipPill.textContent = 'Work in Progress · Story Cinema™ Scene Being Built — Dome Theater Preview';
+          wipPill.classList.add('is-building');
+        } else {
+          wipPill.textContent = 'Dome Theater Orbital Projector · Story Cinema™ Paused';
+          wipPill.classList.remove('is-building');
+        }
+      }
+      if (kickerEl) {
+        if (!hasChapterCinema) {
+          kickerEl.textContent = 'Work in Progress · Story Cinema™ Scene Being Built (Dome Theater Preview)';
+          kickerEl.hidden = false;
+        } else {
+          kickerEl.hidden = true;
+          kickerEl.textContent = '';
+        }
+      }
       if (ch) { captionEl.textContent = ch.caption; }
       return;
+    }
+
+    if (wipPill) {
+      wipPill.textContent = 'Story Cinema™ · Work in Progress';
+      wipPill.classList.remove('is-building');
     }
 
     var found = 0;

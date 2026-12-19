@@ -110,6 +110,7 @@ $v = PL_ASSET_VERSION;
       '@context' => 'https://schema.org',
       '@type' => 'WebSite',
       'name' => PL_SITE_NAME,
+      'description' => 'Online Story Cinema™ dome theater from the fictional story world of The Stardust Engine.',
       'url' => PL_SITE_URL . '/',
       'inLanguage' => 'en-US',
       'publisher' => ['@type' => 'Person', 'name' => 'Michael P. Ragsdale'],
@@ -143,7 +144,7 @@ $v = PL_ASSET_VERSION;
         <span class="pl-brand-mark" aria-hidden="true"><wa-icon name="planet-ringed" family="duotone"></wa-icon></span>
         <span class="pl-brand-text">
           <span class="pl-brand-title"><span class="pl-brand-full">Engine Room Records Planetarium</span><span class="pl-brand-short">ERR Planetarium</span></span>
-          <span class="pl-brand-sub">Blacksburg, Virginia</span>
+          <span class="pl-brand-sub">From the story world of The Stardust Engine</span>
         </span>
       </a>
 
@@ -229,18 +230,19 @@ $v = PL_ASSET_VERSION;
     <div class="pl-footer-inner">
       <div class="pl-footer-col">
         <p class="pl-footer-brand"><wa-icon name="planet-ringed" family="duotone" aria-hidden="true"></wa-icon> Engine Room Records Planetarium</p>
-        <p>Inside the Engine Room Records building on Industrial Park Road, Blacksburg, Virginia. Opened October 10, 2003.</p>
+        <p>A fictional dome theater from the story world of <em>The Stardust Engine</em> (set in-story on Industrial Park Road in Blacksburg, Virginia, October 10, 2003) &mdash; open exclusively online right here and in The Listening Room.</p>
       </div>
       <nav class="pl-footer-col" aria-label="More from Engine Room Records">
         <p class="pl-footer-heading">More from Engine Room Records</p>
         <ul>
-          <li><a href="https://music.raggiesoft.com/the-stardust-engine">The Stardust Engine in The Listening Room</a></li>
+          <li><a href="https://music.raggiesoft.com/story-cinema">Story Cinema™ in The Listening Room</a></li>
+          <li><a href="https://music.raggiesoft.com/the-stardust-engine">The Stardust Engine Discography</a></li>
           <li><a href="https://stardust.raggiesoft.com">The Stardust Engine</a></li>
           <li><a href="https://engineroom.raggiesoft.com">Engine Room Records</a></li>
         </ul>
       </nav>
       <div class="pl-footer-col pl-footer-legal">
-        <p><strong>A note on the story:</strong> The Engine Room Records Planetarium, The Stardust Engine, its members, and every person, place and event in their story are fictional. Any resemblance to real people or venues is coincidental. The night-sky facts on Tonight's Sky are real.</p>
+        <p><strong>Fictional story venue:</strong> The Engine Room Records Planetarium, its Industrial Park Road building in Blacksburg, The Stardust Engine, its members, and every person, building and event in their story are works of fiction &mdash; there is no physical planetarium building to visit in person. The night-sky calculations on Tonight's Sky use real astronomy for Blacksburg's coordinates.</p>
         <p>&copy; <?= $e(date('Y')) ?> Michael P. Ragsdale. Engine Room Records is a personal brand of Michael P. Ragsdale. Music and story under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; website code under the MIT License.</p>
       </div>
     </div>

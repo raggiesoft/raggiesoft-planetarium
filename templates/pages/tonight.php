@@ -56,7 +56,7 @@ $percent = (int) round($sky->illumination * 100);
   <header class="content-header">
     <p class="content-eyebrow"><wa-icon name="telescope" aria-hidden="true"></wa-icon> Live from Blacksburg, Virginia</p>
     <h1>Tonight's Sky</h1>
-    <p class="content-lede">The real sky over Blacksburg for <time datetime="<?= $e($sky->now->format('Y-m-d')) ?>"><?= $e($sky->now->format('l, F j, Y')) ?></time>. Step outside after the show and look up.</p>
+    <p class="content-lede">The real sky calculated for <time datetime="<?= $e($sky->now->format('Y-m-d')) ?>"><?= $e($sky->now->format('l, F j, Y')) ?></time> over Blacksburg, Virginia (the band's hometown in our story). Wherever you're watching from tonight, step outside after the show and look up.</p>
   </header>
 
   <section class="sky-moon" aria-labelledby="moon-title">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://planetarium.raggiesoft.com/sitemap.xml

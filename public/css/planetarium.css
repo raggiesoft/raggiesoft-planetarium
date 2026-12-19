@@ -1,0 +1,1230 @@
+/*
+ * ============================================================================
+ * public/css/planetarium.css  (The Look of the Engine Room Records Planetarium)
+ * ============================================================================
+ *
+ * PLAIN-ENGLISH OVERVIEW (100-LEVEL INTRO):
+ *   What is this file?
+ *     Every color, font, layout and dome "projection" on the Planetarium
+ *     website. It works alongside Web Awesome Pro (which styles components
+ *     like <wa-button>) and the shared RaggieSoft Network bar stylesheet.
+ *
+ *   The two moods ("House Lights"):
+ *     - House lights UP   (light theme): warm cream walls, copper trim and
+ *       the deep red of the theater seats, like the dome before showtime.
+ *     - House lights DOWN (dark theme): deep-space navy with a real star field
+ *       behind everything, like the dome once the show begins.
+ *     The <html> element gets the class "wa-dark" for the dark theme. We
+ *     store every color in a CSS "custom property" (a variable such as
+ *     --pl-bg), then simply swap the variable values for dark mode. Every
+ *     rule that uses var(--pl-bg) updates automatically.
+ *
+ *   How the file is organized:
+ *     1. Color & font variables (both moods) + Web Awesome brand colors
+ *     2. Base page styles, links, focus rings, helpers
+ *     3. Header (brand, quick links, House Lights switch, phone menu)
+ *     4. Flush-left sidebar shell for interior pages
+ *     5. Shared content pieces (titles, breadcrumbs, cards)
+ *     6. The Lobby
+ *     7. Show programs
+ *     8. The Dome Theater (stage, scenes, controls)
+ *     9. Penumbra, Star Guide, Tonight's Sky, Visit, Behind the Dome, 404
+ *    10. Footer
+ *    11. Phones & small screens
+ *    12. Reduced motion & high-contrast (forced colors) support
+ *
+ *   Accessibility promises kept here:
+ *     Text colors meet at least a 4.5:1 contrast ratio against their
+ *     backgrounds in both moods, every interactive element shows a clear
+ *     focus ring for keyboard users, and nothing flashes.
+ * ============================================================================
+ */
+
+/* ==========================================================================
+   1. COLOR & FONT VARIABLES
+   ==========================================================================
+   `:root` means the <html> element, so these variables are available
+   everywhere on the page. */
+:root {
+  /* House lights UP (light theme) */
+  --pl-bg: #f6efe3;             /* Warm cream wall */
+  --pl-surface: #fffaf2;        /* Cards and panels */
+  --pl-surface-2: #efe3cf;      /* Slightly deeper panels */
+  --pl-text: #2b2018;           /* Main text: dark walnut (about 14:1 on cream) */
+  --pl-muted: #5c4b3d;          /* Secondary text (about 7:1 on cream) */
+  --pl-accent: #8a4b1f;         /* Copper, darkened for readable text (about 6:1) */
+  --pl-accent-strong: #6a3714;  /* Deeper copper for hover states */
+  --pl-seat: #8c1c2b;           /* Theater-seat red */
+  --pl-border: #dbc8ad;         /* Soft dividers */
+  --pl-shadow: 0 10px 30px rgba(60, 35, 15, 0.12);
+  --pl-sidebar-bg: #fbf4e8;
+
+  /* Always-dark areas (header, footer, dome stage) share these. */
+  --pl-night: #070b16;
+  --pl-night-2: #0e1528;
+  --pl-night-text: #eef1f8;
+  --pl-night-muted: #b4bed2;
+  --pl-gold: #f2c46d;
+
+  /* Fonts: a classic serif for theater-program headings, and the device's
+     own clean system font for body text (fast: nothing to download). */
+  --pl-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --pl-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --pl-header-h: 64px;          /* Header height, reused by the sticky sidebar */
+  --pl-radius: 14px;
+
+  /* Web Awesome brand colors -> copper. Components such as
+     <wa-button variant="brand"> read these tokens inside their Shadow DOM. */
+  --wa-color-brand-fill-loud: #8a4b1f;
+  --wa-color-brand-on-loud: #ffffff;
+  --wa-color-brand-border-loud: #6a3714;
+  --wa-color-brand-fill-normal: #f1dcc4;
+  --wa-color-brand-on-normal: #5a2e10;
+  --wa-color-brand-border-normal: #d9b48c;
+  --wa-color-brand-fill-quiet: #f8ecdd;
+  --wa-color-brand-on-quiet: #6a3714;
+  --wa-color-brand-border-quiet: #e8cfb2;
+  --wa-font-family-body: var(--pl-font-body);
+  --wa-font-family-heading: var(--pl-font-display);
+}
+
+/* House lights DOWN (dark theme): the same variable names, new values. */
+html.wa-dark {
+  --pl-bg: #070b16;
+  --pl-surface: #0f1628;
+  --pl-surface-2: #151e36;
+  --pl-text: #e9edf6;
+  --pl-muted: #aeb9cd;
+  --pl-accent: #f0b46a;
+  --pl-accent-strong: #ffd08f;
+  --pl-seat: #e06a78;
+  --pl-border: #26324d;
+  --pl-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --pl-sidebar-bg: rgba(10, 15, 30, 0.88);
+
+  --wa-color-brand-fill-loud: #f0b46a;
+  --wa-color-brand-on-loud: #1a1006;
+  --wa-color-brand-border-loud: #ffd08f;
+  --wa-color-brand-fill-normal: #3a2814;
+  --wa-color-brand-on-normal: #ffd9a8;
+  --wa-color-brand-border-normal: #6b4a26;
+  --wa-color-brand-fill-quiet: #22180c;
+  --wa-color-brand-on-quiet: #f3c58c;
+  --wa-color-brand-border-quiet: #4a331a;
+}
+
+/* ==========================================================================
+   2. BASE PAGE STYLES
+   ========================================================================== */
+
+/* `box-sizing: border-box` makes width include padding and border, which is
+   far easier to reason about than the browser's old default. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--pl-header-h) + 16px); } /* Anchor links land below the sticky header. */
+
+body.pl-body {
+  margin: 0;
+  font-family: var(--pl-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--pl-text);
+  /* Light theme: a gentle warm glow, like dome lights on plaster. */
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(242, 196, 109, 0.22), transparent 60%),
+    var(--pl-bg);
+  min-height: 100vh;
+}
+
+/* Dark theme: the server-generated star field sits behind the whole site.
+   `background-attachment: fixed` keeps the stars still while you scroll. */
+html.wa-dark body.pl-body {
+  background:
+    radial-gradient(1000px 500px at 85% -5%, rgba(90, 110, 200, 0.18), transparent 60%),
+    url("/starfield.svg") center / cover fixed,
+    var(--pl-bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--pl-font-display);
+  line-height: 1.2;
+  color: var(--pl-text);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--pl-accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--pl-accent-strong); }
+
+/* A bold, visible focus ring for keyboard users on every focusable thing.
+   `:focus-visible` only shows it for keyboard focus, not mouse clicks. */
+:focus-visible {
+  outline: 3px solid var(--pl-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hide text visually but keep it available to screen readers. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* "Skip to main content": invisible until a keyboard user tabs onto it. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--pl-gold);
+  color: #1a1006;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Remove the default focus outline on <main> when the skip link moves focus there. */
+main:focus { outline: none; }
+
+/* ==========================================================================
+   3. HEADER
+   ========================================================================== */
+
+/* `position: sticky` keeps the header pinned to the top while scrolling. */
+.pl-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg, #0b1122 0%, #080d1a 100%);
+  color: var(--pl-night-text);
+  border-bottom: 2px solid #8a4b1f;
+}
+
+.pl-header-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;          /* Lets the phone menu drop onto its own row. */
+  gap: 0.5rem 1rem;
+  min-height: var(--pl-header-h);
+  padding: 0.35rem clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.pl-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--pl-night-text);
+  text-decoration: none;
+  margin-right: auto;       /* Pushes everything else to the right. */
+  min-width: 0;
+}
+.pl-brand:hover { color: #ffffff; }
+.pl-brand-mark { font-size: 1.75rem; color: var(--pl-gold); display: inline-flex; }
+.pl-brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.pl-brand-title { font-family: var(--pl-font-display); font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+.pl-brand-short { display: none; }
+.pl-brand-sub { font-size: 0.75rem; color: var(--pl-night-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.pl-header-nav { display: flex; align-items: center; gap: 1rem; }
+.pl-header-links { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.pl-header-links a {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  color: var(--pl-night-text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.pl-header-links a:hover { background: rgba(242, 196, 109, 0.14); color: #ffffff; }
+.pl-header-links a[aria-current="page"] { color: var(--pl-gold); box-shadow: inset 0 -2px 0 var(--pl-gold); }
+.pl-header .pl-header-links a:focus-visible,
+.pl-header .pl-lights-toggle:focus-visible,
+.pl-header .pl-brand:focus-visible { outline-color: var(--pl-gold); }
+
+/* The phone-only list of every section lives in the same panel but stays
+   hidden on wide screens (the sidebar covers it there). */
+.pl-mobile-sections { display: none; }
+
+/* House Lights switch. Shows a lit bulb when lights are up, an unlit bulb
+   when they're down. */
+.pl-lights-toggle {
+  order: 3;                 /* Visually after the quick links on desktop. */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;         /* Large enough to tap comfortably. */
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 196, 109, 0.5);
+  background: rgba(242, 196, 109, 0.1);
+  color: var(--pl-night-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pl-lights-toggle:hover { background: rgba(242, 196, 109, 0.22); }
+.pl-lights-toggle wa-icon { color: var(--pl-gold); font-size: 1.1rem; }
+.pl-lights-icon-down { display: none; }
+html.wa-dark .pl-lights-icon-up { display: none; }
+html.wa-dark .pl-lights-icon-down { display: inline-flex; }
+.pl-header-nav { order: 2; }
+.rs-mobile-header-toggle { order: 4; color: var(--pl-night-text); }
+
+/* ==========================================================================
+   4. FLUSH-LEFT SIDEBAR SHELL (interior pages)
+   ==========================================================================
+   A full-width flex row: the sidebar is pinned against the left edge of the
+   window (left: 0, no centered max-width container), and <main> fills the
+   remaining space. */
+.pl-shell {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: calc(100vh - var(--pl-header-h));
+}
+
+.pl-sidebar {
+  position: sticky;
+  left: 0;
+  top: var(--pl-header-h);
+  flex: 0 0 272px;
+  align-self: flex-start;
+  height: calc(100vh - var(--pl-header-h));
+  overflow-y: auto;         /* The sidebar scrolls on its own if it's long. */
+  padding: 1.25rem 0.85rem 2rem;
+  background: var(--pl-sidebar-bg);
+  border-right: 1px solid var(--pl-border);
+  backdrop-filter: blur(6px);
+}
+
+.pl-side-group + .pl-side-group { margin-top: 1.25rem; }
+.pl-side-heading {
+  font-family: var(--pl-font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pl-muted);
+  margin: 0 0 0.4rem 0.6rem;
+}
+.pl-side-list { list-style: none; margin: 0; padding: 0; }
+.pl-side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 9px;
+  color: var(--pl-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.pl-side-link wa-icon { color: var(--pl-accent); font-size: 1.05rem; flex: 0 0 auto; }
+.pl-side-link:hover { background: var(--pl-surface-2); color: var(--pl-text); }
+.pl-side-link[aria-current="page"] {
+  background: var(--wa-color-brand-fill-normal);
+  color: var(--wa-color-brand-on-normal);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--pl-accent);
+}
+.pl-side-note {
+  margin: 1.5rem 0.6rem 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--pl-border);
+  font-size: 0.85rem;
+  color: var(--pl-muted);
+}
+.pl-side-note wa-icon { color: var(--pl-accent); }
+
+.pl-main {
+  flex: 1 1 auto;
+  min-width: 0;             /* Lets wide content shrink instead of overflowing. */
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3.5vw, 3rem) 4rem;
+}
+.pl-main--full { padding: 0; }
+
+/* ==========================================================================
+   5. SHARED CONTENT PIECES
+   ========================================================================== */
+.content-page, .program, .dome { max-width: 1080px; }
+
+.page-breadcrumb { display: block; margin-bottom: 1rem; font-size: 0.9rem; }
+
+.content-header { margin-bottom: 2rem; }
+.content-eyebrow, .program-eyebrow, .dome-eyebrow, .lobby-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pl-accent);
+  margin-bottom: 0.6rem;
+}
+.content-lede { font-size: 1.2rem; color: var(--pl-muted); max-width: 62ch; }
+
+.content-section { margin: 2.75rem 0; }
+.section-title { display: flex; align-items: center; gap: 0.6rem; }
+.section-title wa-icon { color: var(--pl-accent); font-size: 0.9em; }
+.section-lede { color: var(--pl-muted); max-width: 64ch; }
+
+.sky-small { font-size: 0.9rem; color: var(--pl-muted); }
+
+/* ==========================================================================
+   6. THE LOBBY
+   ========================================================================== */
+.lobby-hero {
+  position: relative;
+  min-height: clamp(460px, 74vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--pl-night);
+}
+.lobby-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* Fill the space, cropping edges as needed. */
+  object-position: 55% 40%;
+}
+/* A dark gradient over the photo keeps the white headline readable. */
+.lobby-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 8, 18, 0.88) 0%, rgba(5, 8, 18, 0.6) 45%, rgba(5, 8, 18, 0.1) 100%),
+    linear-gradient(0deg, rgba(5, 8, 18, 0.75) 0%, transparent 55%);
+}
+.lobby-hero-copy {
+  position: relative;
+  max-width: 640px;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--pl-night-text);
+}
+.lobby-hero-copy h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
+.lobby-eyebrow { color: var(--pl-gold); }
+.lobby-lede { font-size: 1.2rem; color: #dfe5f1; }
+.lobby-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.lobby-secondary { --wa-color-neutral-on-quiet: #ffffff; }
+.lobby-secondary::part(base) { color: #ffffff; border-color: rgba(255, 255, 255, 0.7); }
+
+.lobby-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.lobby-section--alt { background: var(--pl-surface-2); }
+html.wa-dark .lobby-section--alt { background: rgba(15, 22, 40, 0.75); }
+.lobby-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+
+/* Ticket stubs for the two shows. */
+.ticket-grid { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+@media (min-width: 1000px) { .ticket-grid { grid-template-columns: 1fr 1fr; } }
+
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr 52px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+  box-shadow: var(--pl-shadow);
+  overflow: hidden;
+}
+.ticket-art img { width: 100%; height: 100%; object-fit: cover; }
+.ticket-body { padding: 1.25rem 1.35rem; }
+.ticket-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+.ticket-title { font-size: 1.55rem; margin-bottom: 0.3rem; }
+.ticket-tagline { color: var(--pl-muted); }
+.ticket-facts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 1rem; font-size: 0.9rem; }
+.ticket-facts dt { color: var(--pl-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.ticket-facts dd { margin: 0; font-weight: 650; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* The perforated "ADMIT ONE" stub on the right edge. */
+.ticket-stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  writing-mode: vertical-rl;   /* Text runs top-to-bottom. */
+  border-left: 2px dashed var(--pl-border);
+  background: var(--wa-color-brand-fill-quiet);
+  color: var(--pl-accent);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+
+.lobby-how { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .lobby-how { grid-template-columns: 1.1fr 1fr; } }
+.lobby-figure { margin: 0; }
+.lobby-figure img { border-radius: var(--pl-radius); box-shadow: var(--pl-shadow); width: 100%; }
+.lobby-figure figcaption { font-size: 0.88rem; color: var(--pl-muted); margin-top: 0.5rem; }
+
+.explore-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.25rem; }
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+  color: var(--pl-text);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.explore-card:hover { transform: translateY(-3px); box-shadow: var(--pl-shadow); border-color: var(--pl-accent); color: var(--pl-text); }
+.explore-card wa-icon { font-size: 1.8rem; color: var(--pl-accent); }
+.explore-title { font-family: var(--pl-font-display); font-size: 1.2rem; font-weight: 700; }
+.explore-text { color: var(--pl-muted); font-size: 0.95rem; }
+
+/* ==========================================================================
+   7. SHOW PROGRAMS
+   ========================================================================== */
+.program-header { display: grid; gap: 1.75rem; align-items: start; margin-bottom: 2rem; }
+@media (min-width: 820px) { .program-header { grid-template-columns: 280px 1fr; } }
+.program-art { width: 100%; border-radius: var(--pl-radius); box-shadow: var(--pl-shadow); }
+.program-title { margin-bottom: 0.2rem; }
+.program-subtitle { color: var(--pl-muted); font-weight: 600; }
+.program-tagline { font-size: 1.2rem; font-family: var(--pl-font-display); font-style: italic; }
+.program-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem 1.5rem; margin: 1rem 0 1.5rem; }
+.program-facts dt { color: var(--pl-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.program-facts dd { margin: 0; font-weight: 650; }
+.program-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.program-note { margin: 0 0 2rem; }
+.program-section { margin: 2.5rem 0; }
+.program-description { font-size: 1.1rem; }
+
+.chapter-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.chapter {
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+.chapter--penumbra { border-color: var(--pl-accent); background: linear-gradient(90deg, var(--wa-color-brand-fill-quiet), var(--pl-surface) 60%); }
+.chapter-row { display: flex; align-items: center; gap: 0.9rem; }
+.chapter-num {
+  flex: 0 0 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--wa-color-brand-fill-normal);
+  color: var(--wa-color-brand-on-normal);
+  font-weight: 800;
+  font-family: var(--pl-font-display);
+}
+.chapter-main { flex: 1 1 auto; min-width: 0; }
+.chapter-title { margin: 0; font-size: 1.1rem; }
+.chapter-quote { margin: 0.15rem 0 0; color: var(--pl-muted); font-style: italic; font-size: 0.95rem; }
+.chapter-time { color: var(--pl-muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.chapter-story { margin: 0.6rem 0 0 3.2rem; }
+.chapter-story summary { cursor: pointer; color: var(--pl-accent); font-weight: 650; font-size: 0.92rem; }
+.chapter-story-body { margin-top: 0.4rem; color: var(--pl-text); font-size: 0.97rem; }
+.chapter-flag { margin: 0.5rem 0 0 3.2rem; font-size: 0.9rem; }
+
+.program-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; }
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--pl-border);
+  border-radius: 12px;
+  background: var(--pl-surface);
+  text-decoration: none;
+  min-width: 220px;
+}
+.pager-link--next { text-align: right; margin-left: auto; }
+.pager-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--pl-muted); }
+.pager-title { font-family: var(--pl-font-display); font-size: 1.2rem; font-weight: 700; color: var(--pl-text); }
+
+/* ==========================================================================
+   8. THE DOME THEATER
+   ========================================================================== */
+.dome-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.dome-title { margin: 0; }
+
+/* The stage: a wide frame with a domed (rounded) top edge. The two-part
+   `border-radius` value (horizontal / vertical radii) creates the arch. */
+.dome-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  border-radius: 50% 50% 18px 18px / 38% 38% 18px 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #101a33 0%, #02040a 70%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  isolation: isolate;       /* Keeps the layers' blending inside the stage. */
+}
+
+/* Layer 1: the stars (dim while the house lights are up). */
+.dome-sky {
+  position: absolute;
+  inset: 0;
+  background: url("/starfield.svg") center / cover;
+  opacity: 0.3;
+  transition: opacity 2.2s ease;
+}
+.dome-stage[data-lights="down"] .dome-sky,
+.dome-stage[data-lights="soft"] .dome-sky { opacity: 1; }
+
+/* Layer 2: the projected scene (planet, moon, ring, extras). */
+.dome-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  transition: opacity 2.2s ease, filter 2.2s ease;
+  --planet-a: #9fb4d8;      /* Planet's lit color... */
+  --planet-b: #2c3d63;      /* ...and its edge color. Scenes override these. */
+  --glow: rgba(120, 150, 230, 0.25);
+}
+.dome-stage[data-lights="down"] .dome-scene,
+.dome-stage[data-lights="soft"] .dome-scene { opacity: 1; }
+
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, var(--glow) 0%, transparent 55%);
+}
+.scene-planet {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--planet-a) 0%, var(--planet-b) 75%);
+  box-shadow: 0 0 60px var(--glow);
+  overflow: hidden;
+}
+/* The night side of the planet: a gradient that darkens one half. */
+.scene-planet-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(2, 4, 10, 0.85) 75%);
+}
+.scene-ring {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 52%;
+  aspect-ratio: 3.4;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border-radius: 50%;
+  border: 6px solid rgba(230, 210, 170, 0.55);
+  box-shadow: 0 0 18px rgba(230, 210, 170, 0.3);
+  display: none;
+}
+/* The orbit: an invisible circle that slowly turns, carrying the moon. Because
+   the moon turns WITH the circle, it always shows the planet the same face,
+   which is exactly what "tidal lock" means! */
+.scene-orbit {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 215, 255, 0.18);
+  animation: pl-orbit 60s linear infinite;
+}
+.scene-moon {
+  position: absolute;
+  left: 50%;
+  top: -4%;
+  width: 9%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 85%, #f4efe2 0%, #b9b2a2 60%, #5c5850 100%);
+  box-shadow: 0 0 14px rgba(255, 250, 235, 0.35);
+}
+.scene-extra { position: absolute; inset: 0; pointer-events: none; }
+
+@keyframes pl-orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes pl-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+@keyframes pl-drift { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+/* ----- Scene recipes: each `data-scene` value repaints the layers. ----- */
+.dome-stage[data-scene="periapsis"] .scene-orbit { transform: translate(-50%, -50%) scaleY(0.45); animation-duration: 24s; animation-name: none; }
+.dome-stage[data-scene="periapsis"] .scene-moon { top: auto; bottom: -3%; width: 11%; }
+.dome-stage[data-scene="periapsis"] .dome-scene { --glow: rgba(140, 190, 255, 0.35); }
+
+.dome-stage[data-scene="gravity-well"] .scene-extra {
+  background: repeating-radial-gradient(circle at 50% 58%, transparent 0 34px, rgba(150, 180, 255, 0.12) 34px 36px);
+  -webkit-mask-image: radial-gradient(circle at 50% 58%, #000 20%, transparent 62%);
+  mask-image: radial-gradient(circle at 50% 58%, #000 20%, transparent 62%);
+}
+
+/* "Silent Ocean": a big grey Moon with dark lava "seas". */
+.dome-stage[data-scene="moon-face"] .dome-scene { --glow: rgba(255, 248, 230, 0.18); }
+.dome-stage[data-scene="moon-face"] .scene-planet {
+  width: 40%;
+  background:
+    radial-gradient(circle at 38% 40%, rgba(70, 72, 80, 0.55) 0 9%, transparent 10%),
+    radial-gradient(circle at 56% 36%, rgba(70, 72, 80, 0.5) 0 7%, transparent 8%),
+    radial-gradient(circle at 48% 58%, rgba(70, 72, 80, 0.45) 0 11%, transparent 12%),
+    radial-gradient(circle at 40% 35%, #f2eee3 0%, #a9a497 70%, #6d6a62 100%);
+}
+.dome-stage[data-scene="moon-face"] .scene-planet-shadow { background: linear-gradient(110deg, transparent 60%, rgba(2, 4, 10, 0.6) 95%); }
+.dome-stage[data-scene="moon-face"] .scene-orbit { display: none; }
+
+/* "Deep Pressure": no planet, only a calm violet nebula. */
+.dome-stage[data-scene="deep-field"] .scene-planet,
+.dome-stage[data-scene="deep-field"] .scene-orbit { display: none; }
+.dome-stage[data-scene="deep-field"] .scene-glow {
+  background:
+    radial-gradient(ellipse 45% 30% at 40% 45%, rgba(150, 90, 210, 0.35), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 62% 60%, rgba(60, 140, 210, 0.3), transparent 70%);
+}
+
+.dome-stage[data-scene="synchronous"] .scene-orbit { animation-duration: 30s; }
+.dome-stage[data-scene="synchronous"] .scene-planet {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 8px, transparent 8px 18px),
+    radial-gradient(circle at 35% 30%, #c3d7f0 0%, #34507e 75%);
+}
+
+/* "The Penumbra": the planet goes dark with a glowing golden rim, as the
+   hidden sun lights its edge. */
+.dome-stage[data-scene="eclipse"] .scene-planet {
+  background: #020308;
+  box-shadow: 0 0 0 2px rgba(255, 220, 160, 0.85), 0 0 40px 8px rgba(255, 200, 120, 0.45), 0 0 120px 30px rgba(255, 170, 90, 0.18);
+}
+.dome-stage[data-scene="eclipse"] .scene-planet-shadow { display: none; }
+.dome-stage[data-scene="eclipse"] .scene-ring { display: block; border-color: rgba(255, 215, 160, 0.4); }
+.dome-stage[data-scene="eclipse"] .scene-orbit { display: none; }
+.dome-stage[data-scene="eclipse"] .dome-scene { --glow: rgba(255, 190, 110, 0.12); }
+.dome-stage.is-penumbra .dome-sky { filter: brightness(0.7); }
+
+.dome-stage[data-scene="goldilocks"] .dome-scene { --planet-a: #9fe0c8; --planet-b: #1d5b6e; --glow: rgba(255, 200, 120, 0.22); }
+.dome-stage[data-scene="goldilocks"] .scene-extra { background: radial-gradient(circle at 12% 30%, rgba(255, 214, 140, 0.9) 0 3%, rgba(255, 190, 100, 0.25) 8%, transparent 26%); }
+
+/* "Telemetry" / "Mayday": signal rings pulse outward from the moon. */
+.dome-stage[data-scene="telemetry"] .scene-extra::before,
+.dome-stage[data-scene="telemetry"] .scene-extra::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(140, 220, 255, 0.6);
+  animation: pl-pulse 3.2s ease-out infinite;
+}
+.dome-stage[data-scene="telemetry"] .scene-extra::after { animation-delay: 1.6s; }
+.dome-stage[data-scene="telemetry"] .scene-orbit { animation-play-state: paused; }
+
+/* "Sanctuary: Zero G": warm gallery lights rise around the base of the dome. */
+.dome-stage[data-scene="choir"] .dome-scene { --glow: rgba(255, 210, 140, 0.2); }
+.dome-stage[data-scene="choir"] .scene-planet { width: 22%; top: 46%; }
+.dome-stage[data-scene="choir"] .scene-orbit { top: 46%; width: 46%; }
+.dome-stage[data-scene="choir"] .scene-extra { background: radial-gradient(ellipse 70% 22% at 50% 100%, rgba(255, 205, 130, 0.45), transparent 70%); }
+
+/* "Roche Limit": a big amber planet with a stretched moon skimming close. */
+.dome-stage[data-scene="roche"] .dome-scene { --planet-a: #f2b36b; --planet-b: #6b2d14; --glow: rgba(255, 150, 80, 0.25); }
+.dome-stage[data-scene="roche"] .scene-planet { width: 36%; }
+.dome-stage[data-scene="roche"] .scene-orbit { width: 48%; animation-duration: 18s; }
+.dome-stage[data-scene="roche"] .scene-moon { transform: translateX(-50%) scaleX(1.35); }
+
+/* "Debris Field": a ring of drifting ice fragments. */
+.dome-stage[data-scene="debris"] .dome-scene { --planet-a: #d7c3a0; --planet-b: #4a3a26; }
+.dome-stage[data-scene="debris"] .scene-ring { display: block; border-width: 10px; border-style: dotted; border-color: rgba(220, 230, 255, 0.55); }
+.dome-stage[data-scene="debris"] .scene-orbit { display: none; }
+
+/* "Impact": a steady (never flashing) soft red alarm tint. */
+.dome-stage[data-scene="impact"] .dome-scene { --planet-a: #b9a6a6; --planet-b: #3b2222; --glow: rgba(220, 60, 70, 0.3); }
+.dome-stage[data-scene="impact"] .scene-extra { background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(190, 30, 45, 0.35) 100%); }
+.dome-stage[data-scene="impact"] .scene-orbit { animation-play-state: paused; }
+
+/* "Orbital Ward" & "Artificial Gravity": a spinning ring station. */
+.dome-stage[data-scene="station"] .scene-extra::before,
+.dome-stage[data-scene="spin"] .scene-extra::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 26%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 7px solid rgba(220, 230, 245, 0.8);
+  background: conic-gradient(from 0deg, transparent 0 22%, rgba(220, 230, 245, 0.5) 22% 24%, transparent 24% 47%, rgba(220, 230, 245, 0.5) 47% 49%, transparent 49% 72%, rgba(220, 230, 245, 0.5) 72% 74%, transparent 74% 97%, rgba(220, 230, 245, 0.5) 97% 99%, transparent 99%);
+  box-shadow: 0 0 24px rgba(160, 200, 255, 0.35);
+  animation: pl-drift 40s linear infinite;
+}
+.dome-stage[data-scene="spin"] .scene-extra::before { animation-duration: 14s; }
+.dome-stage[data-scene="station"] .scene-planet,
+.dome-stage[data-scene="spin"] .scene-planet { top: 88%; width: 70%; }
+.dome-stage[data-scene="station"] .dome-scene,
+.dome-stage[data-scene="spin"] .dome-scene { --planet-a: #8fc0ea; --planet-b: #12345c; }
+.dome-stage[data-scene="station"] .scene-orbit,
+.dome-stage[data-scene="spin"] .scene-orbit { display: none; }
+
+/* "Reentry": a white-hot plasma glow over the curve of the planet below. */
+.dome-stage[data-scene="reentry"] .scene-planet { top: 104%; width: 120%; }
+.dome-stage[data-scene="reentry"] .dome-scene { --planet-a: #7fb3e0; --planet-b: #0d2a4d; --glow: rgba(255, 150, 60, 0.35); }
+.dome-stage[data-scene="reentry"] .scene-extra { background: radial-gradient(ellipse 18% 32% at 50% 38%, rgba(255, 255, 240, 0.95) 0%, rgba(255, 190, 90, 0.75) 30%, rgba(255, 110, 40, 0.3) 60%, transparent 80%); }
+.dome-stage[data-scene="reentry"] .scene-orbit { display: none; }
+
+/* "Twin Moons: Touchdown": a sunset horizon with two small moons above. */
+.dome-stage[data-scene="earth"] .scene-planet { top: 112%; width: 150%; }
+.dome-stage[data-scene="earth"] .dome-scene { --planet-a: #6fa36a; --planet-b: #1d3a2c; --glow: rgba(255, 170, 100, 0.35); }
+.dome-stage[data-scene="earth"] .scene-extra {
+  background:
+    radial-gradient(circle at 30% 26%, #f4efe2 0 2.2%, transparent 2.6%),
+    radial-gradient(circle at 70% 20%, #e9e2d0 0 1.8%, transparent 2.2%),
+    linear-gradient(0deg, rgba(255, 150, 80, 0.4) 0%, transparent 45%);
+}
+.dome-stage[data-scene="earth"] .scene-orbit { display: none; }
+
+/* Layer 3: the warm house lights. Fully on before & after the show, off
+   during it, and partly on in comfort ("soft") mode. */
+.dome-house-lights {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 236, 200, 0.95) 0%, rgba(240, 200, 150, 0.85) 45%, rgba(150, 95, 55, 0.85) 100%);
+  opacity: 1;
+  transition: opacity 2.2s ease;
+  pointer-events: none;
+}
+.dome-stage[data-lights="down"] .dome-house-lights { opacity: 0; }
+.dome-stage[data-lights="soft"] .dome-house-lights { opacity: 0.28; }
+
+/* Layer 4: text panels on top of everything. */
+.dome-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  text-align: center;
+}
+.dome-panel[hidden] { display: none; }
+.dome-panel--welcome,
+.dome-panel--farewell {
+  max-width: 560px;
+  padding: 1.5rem 1.75rem;
+  border-radius: 18px;
+  background: rgba(8, 12, 24, 0.82);
+  color: var(--pl-night-text);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+.dome-narrator { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pl-gold); margin-bottom: 0.5rem; }
+.dome-welcome-text { font-family: var(--pl-font-display); font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem); line-height: 1.5; }
+.dome-small { font-size: 0.85rem; color: var(--pl-night-muted); margin: 0.8rem 0 0; }
+.dome-farewell-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
+
+/* During the show: the chapter title at the top, the lyric near the bottom. */
+.dome-panel--playing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7% 1.25rem 5%;
+}
+.dome-chapter-label {
+  margin: 0;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.65);
+  color: var(--pl-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.dome-lyric {
+  margin: 0;
+  max-width: 90%;
+  min-height: 1.5em;
+  padding: 0.35rem 1rem;
+  border-radius: 12px;
+  background: rgba(4, 8, 20, 0.62);   /* Keeps lyrics readable over any scene. */
+  color: #ffffff;
+  font-family: var(--pl-font-display);
+  font-size: clamp(1.15rem, 0.8rem + 1.6vw, 2.1rem);
+  line-height: 1.35;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  white-space: pre-line;   /* Respect line breaks inside multi-line cues. */
+}
+.dome-lyric:empty { background: transparent; }
+.dome-lyric.is-direction { font-family: var(--pl-font-body); font-style: italic; font-size: clamp(0.9rem, 0.75rem + 0.6vw, 1.1rem); color: var(--pl-night-muted); }
+
+/* Controls under the stage. */
+.dome-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+}
+.dome-transport { display: flex; align-items: center; gap: 0.25rem; }
+.dome-transport wa-button { font-size: 1.1rem; }
+.dome-progress { flex: 1 1 260px; display: flex; align-items: center; gap: 0.6rem; }
+.dome-time { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--pl-muted); min-width: 2.8rem; }
+.dome-seek { flex: 1 1 auto; accent-color: var(--pl-accent); min-height: 44px; }
+.dome-volume { display: flex; align-items: center; gap: 0.5rem; flex: 0 1 200px; color: var(--pl-muted); }
+.dome-volume-slider { flex: 1 1 auto; }
+.dome-volume-slider::part(label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.dome-settings { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1rem 0 0; padding: 0.25rem 0.25rem; }
+
+.dome-lower { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 1000px) { .dome-lower { grid-template-columns: 1fr 1fr; } }
+.dome-note, .dome-chapters {
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+  padding: 1.1rem 1.25rem;
+}
+.dome-note-title { font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+.dome-note-title wa-icon { color: var(--pl-accent); }
+.dome-note-chapter { font-weight: 700; margin-bottom: 0.35rem; }
+.dome-note-text { color: var(--pl-muted); margin: 0; }
+.dome-chapters ol { list-style: none; margin: 0; padding: 0; }
+.dome-chapters a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  color: var(--pl-text);
+  text-decoration: none;
+}
+.dome-chapters a:hover { background: var(--pl-surface-2); }
+.dome-chapters a[aria-current="true"] { background: var(--wa-color-brand-fill-normal); color: var(--wa-color-brand-on-normal); font-weight: 700; }
+.dc-num { flex: 0 0 1.6rem; text-align: center; font-weight: 800; color: var(--pl-accent); }
+.dome-chapters a[aria-current="true"] .dc-num { color: inherit; }
+.dc-title { flex: 1 1 auto; }
+.dc-time { color: var(--pl-muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.dome-chapters a[aria-current="true"] .dc-time { color: inherit; }
+.dome-noscript { margin-top: 1.5rem; }
+
+/* ==========================================================================
+   9. OTHER PAGES
+   ========================================================================== */
+
+/* ----- The Penumbra ----- */
+.penumbra-compare { margin: 0 0 2rem; }
+.penumbra-compare wa-comparison { border-radius: var(--pl-radius); overflow: hidden; box-shadow: var(--pl-shadow); }
+.penumbra-compare img { width: 100%; aspect-ratio: 625 / 285; object-fit: cover; }
+.penumbra-compare figcaption { font-size: 0.9rem; color: var(--pl-muted); margin-top: 0.6rem; }
+.penumbra-pair { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .penumbra-pair { grid-template-columns: 1fr 1fr; } }
+.penumbra-card { height: 100%; }
+.penumbra-card-eyebrow { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.penumbra-card-title { margin: 0.4rem 0 0.2rem; }
+.penumbra-card-meta { color: var(--pl-muted); font-size: 0.92rem; }
+.penumbra-quote { margin: 0.75rem 0; padding-left: 1rem; border-left: 3px solid var(--pl-accent); font-family: var(--pl-font-display); font-style: italic; font-size: 1.1rem; }
+.penumbra-story { color: var(--pl-text); font-size: 0.97rem; margin-bottom: 1rem; }
+
+/* ----- Star Guide ----- */
+.guide-index ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.guide-index a {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--pl-border);
+  border-radius: 999px;
+  background: var(--pl-surface);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.guide-list { display: grid; gap: 1rem; }
+.guide-entry {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+}
+.guide-entry:target { border-color: var(--pl-accent); box-shadow: 0 0 0 3px var(--wa-color-brand-fill-normal); } /* Highlights the entry you jumped to. */
+.guide-icon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--wa-color-brand-fill-quiet); color: var(--pl-accent); font-size: 1.6rem; }
+.guide-term { margin-bottom: 0.35rem; }
+.guide-meaning { margin-bottom: 0.6rem; }
+.guide-show { color: var(--pl-muted); }
+.guide-show-label { font-weight: 700; color: var(--pl-text); }
+.guide-chapters { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--wa-color-brand-fill-normal);
+  color: var(--wa-color-brand-on-normal);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.guide-chip:hover { color: var(--wa-color-brand-on-normal); filter: brightness(1.05); text-decoration: underline; }
+
+/* ----- Tonight's Sky ----- */
+.sky-moon {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: var(--pl-radius);
+  background: linear-gradient(135deg, #0b1224, #141f3d);
+  color: var(--pl-night-text);
+  box-shadow: var(--pl-shadow);
+}
+@media (min-width: 760px) { .sky-moon { grid-template-columns: 240px 1fr; } }
+.sky-moon-art { display: grid; place-items: center; }
+.sky-moon .moon-svg { filter: drop-shadow(0 0 30px rgba(255, 245, 220, 0.25)); max-width: 100%; height: auto; }
+.sky-phase { color: #ffffff; margin-bottom: 0.25rem; }
+.sky-illum { color: var(--pl-night-muted); }
+.sky-illum strong { color: var(--pl-gold); font-size: 1.2em; }
+.sky-dates { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1rem 0 0; }
+.sky-dates dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pl-night-muted); }
+.sky-dates dd { margin: 0; font-weight: 700; }
+.sky-dates wa-icon { color: var(--pl-gold); }
+
+.twilight-steps { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.5rem; counter-reset: none; }
+.twilight-steps li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-left-width: 5px;
+}
+/* Each step's left edge darkens like the evening sky. */
+.twilight-steps li:nth-child(1) { border-left-color: #f2a65a; }
+.twilight-steps li:nth-child(2) { border-left-color: #b46a8f; }
+.twilight-steps li:nth-child(3) { border-left-color: #4c5a9e; }
+.twilight-steps li:nth-child(4) { border-left-color: #1b2340; }
+.tw-time { grid-row: 1 / span 2; font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--pl-accent); align-self: center; }
+.tw-name { font-weight: 700; }
+.tw-desc { color: var(--pl-muted); font-size: 0.95rem; }
+
+.sky-list { list-style: none; margin: 0.5rem 0 1rem; padding: 0; display: grid; gap: 0.4rem; }
+.sky-list wa-icon { color: var(--pl-accent); }
+
+.sky-suggest {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-accent);
+  border-radius: var(--pl-radius);
+}
+.sky-suggest img { border-radius: 10px; }
+.sky-suggest-title { font-size: 1.35rem; margin-bottom: 0.15rem; }
+.sky-suggest-meta { color: var(--pl-muted); font-size: 0.92rem; }
+.sky-method { margin-top: 2rem; }
+
+/* ----- Plan Your Visit ----- */
+.visit-online { margin-bottom: 2rem; }
+.visit-where { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 900px) { .visit-where { grid-template-columns: 1fr 1fr; } }
+.visit-where img { border-radius: var(--pl-radius); box-shadow: var(--pl-shadow); }
+.visit-seating { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 900px) { .visit-seating { grid-template-columns: minmax(280px, 460px) 1fr; } }
+.visit-chart {
+  padding: 1rem;
+  border-radius: var(--pl-radius);
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+}
+.seating-chart { width: 100%; height: auto; }
+.sc-wall { fill: none; stroke: var(--pl-border); stroke-width: 3; }
+.sc-gallery { fill: none; stroke: #a0703f; stroke-width: 16; stroke-linecap: round; }
+.sc-seat { fill: var(--pl-seat); }
+.sc-wheelchair { fill: #2563eb; }
+.sc-companion { fill: #d99a2b; }
+.sc-projector { fill: #b08a3e; stroke: #6a5426; stroke-width: 2; }
+.sc-entry { fill: var(--pl-accent); }
+.sc-label { fill: var(--pl-text); font-family: var(--pl-font-body); font-size: 13px; font-weight: 700; }
+html.wa-dark .sc-wheelchair { fill: #6ea0ff; }
+
+.legend-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.5rem; }
+.legend-list li { display: flex; align-items: center; gap: 0.6rem; }
+.legend-swatch { flex: 0 0 18px; height: 18px; border-radius: 50%; }
+.legend-swatch--seat { background: var(--pl-seat); }
+.legend-swatch--wheelchair { background: #2563eb; }
+html.wa-dark .legend-swatch--wheelchair { background: #6ea0ff; }
+.legend-swatch--companion { background: #d99a2b; }
+.legend-swatch--projector { background: #b08a3e; }
+.legend-swatch--gallery { background: #a0703f; border-radius: 4px; }
+
+.feature-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1.25rem 0 1rem; }
+.feature {
+  padding: 1.25rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+}
+.feature wa-icon { font-size: 1.8rem; color: var(--pl-accent); }
+.feature h3 { margin: 0.6rem 0 0.35rem; }
+.feature p { margin: 0; color: var(--pl-muted); }
+.tips-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.tips-list li { display: flex; gap: 0.75rem; align-items: baseline; }
+.tips-list wa-icon { color: var(--pl-accent); flex: 0 0 auto; }
+
+/* ----- Behind the Dome ----- */
+.story-block { display: grid; gap: 1.5rem; align-items: center; margin: 2.5rem 0; }
+@media (min-width: 900px) {
+  .story-block { grid-template-columns: 1fr 1.1fr; }
+  .story-block--flip > img { order: 2; }   /* Alternate image left/right. */
+}
+.story-block > img { width: 100%; border-radius: var(--pl-radius); box-shadow: var(--pl-shadow); }
+
+/* ----- Lost in Space (404) ----- */
+.lost {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.25rem;
+  text-align: center;
+  background: url("/starfield.svg") center / cover, var(--pl-night);
+  color: var(--pl-night-text);
+}
+.lost h1 { color: #ffffff; }
+.lost .content-lede { color: var(--pl-night-muted); margin: 0 auto; }
+.lost .content-eyebrow { justify-content: center; color: var(--pl-gold); }
+.lost .lobby-actions { justify-content: center; }
+.lost-icon { font-size: 4rem; color: var(--pl-gold); animation: pl-float 6s ease-in-out infinite; }
+@keyframes pl-float { 50% { transform: translateY(-12px) rotate(-6deg); } }
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+.pl-footer {
+  position: relative;
+  z-index: 1;               /* Sits above the sticky sidebar's edge. */
+  background: var(--pl-night);
+  color: var(--pl-night-muted);
+  border-top: 2px solid #8a4b1f;
+  font-size: 0.92rem;
+}
+.pl-footer-inner {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+}
+@media (min-width: 900px) { .pl-footer-inner { grid-template-columns: 1fr 1fr 1.6fr; } }
+.pl-footer a { color: var(--pl-gold); }
+.pl-footer a:hover { color: #ffe1a6; }
+.pl-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.pl-footer-brand { font-family: var(--pl-font-display); font-size: 1.15rem; font-weight: 700; color: var(--pl-night-text); }
+.pl-footer-brand wa-icon { color: var(--pl-gold); }
+.pl-footer-heading { font-weight: 800; color: var(--pl-night-text); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; }
+.pl-footer-legal strong { color: var(--pl-night-text); }
+
+/* ==========================================================================
+   11. PHONES & SMALL SCREENS (below 768px wide)
+   ==========================================================================
+   `@media (max-width: …)` rules only apply on screens narrower than the
+   given width. The shared network stylesheet hides the RaggieSoft bar and
+   turns #header-navigation-panel into a drop-down here. */
+@media (max-width: 1100px) {
+  .pl-brand-full { display: none; }
+  .pl-brand-short { display: inline; }
+}
+
+@media (max-width: 767.98px) {
+  :root { --pl-header-h: 58px; }
+  .pl-sidebar { display: none; }                 /* Sections move into the menu. */
+  .pl-header-links-nav { display: none; }        /* Avoid duplicate links in the menu. */
+  .pl-mobile-sections { display: block; width: 100%; }
+  .pl-mobile-heading {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pl-night-muted);
+  }
+  .pl-mobile-sections ul { list-style: none; margin: 0; padding: 0; }
+  .pl-mobile-sections a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    color: var(--pl-night-text);
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .pl-mobile-sections a wa-icon { color: var(--pl-gold); }
+  .pl-mobile-sections a[aria-current="page"] { background: rgba(242, 196, 109, 0.16); color: var(--pl-gold); font-weight: 700; }
+  .pl-brand-sub { display: none; }
+  .pl-lights-label { display: none; }            /* Icon-only switch on phones. */
+  .pl-lights-toggle { width: 44px; justify-content: center; padding: 0; }
+  .pl-header-nav { order: 5; }
+
+  .ticket { grid-template-columns: 96px 1fr; }
+  .ticket-stub { grid-column: 1 / -1; writing-mode: horizontal-tb; padding: 0.35rem; border-left: 0; border-top: 2px dashed var(--pl-border); }
+  .chapter-row { flex-wrap: wrap; }
+  .chapter-story, .chapter-flag { margin-left: 0; }
+  .dome-stage { aspect-ratio: 3 / 4; border-radius: 46% 46% 16px 16px / 26% 26% 16px 16px; }
+  .scene-planet { width: 52%; }
+  .scene-orbit { width: 88%; }
+  .scene-ring { width: 80%; }
+  .program-pager { flex-direction: column; }
+  .pager-link--next { margin-left: 0; }
+  .sky-suggest { grid-template-columns: 1fr; }
+  .twilight-steps li { grid-template-columns: 5.5rem 1fr; }
+  .guide-entry { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   12. MOTION & CONTRAST PREFERENCES
+   ==========================================================================
+   Visitors who turn on "Reduce motion" in their device settings get a still
+   dome: no orbiting, pulsing or slow light fades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast / "forced colors": let the system colors take over
+   and make sure important outlines stay visible. */
+@media (forced-colors: active) {
+  .dome-house-lights, .scene-glow, .scene-extra { display: none; }
+  .dome-panel--welcome, .dome-panel--farewell, .dome-lyric { border: 1px solid CanvasText; }
+  .pl-side-link[aria-current="page"], .dome-chapters a[aria-current="true"] { outline: 2px solid Highlight; }
+}

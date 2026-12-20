@@ -189,7 +189,7 @@
     }
 
     if (wipPill) {
-      wipPill.textContent = 'Story Cinema™ · Work in Progress';
+      wipPill.textContent = 'Story Cinema™ · Full Dome Projection';
       wipPill.classList.remove('is-building');
     }
 

@@ -72,7 +72,7 @@ $listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-'
     <div>
       <p class="dome-eyebrow">
         <span><wa-icon name="circle-play" aria-hidden="true"></wa-icon> The Dome Theater &middot; <?= $e($show->showLabel) ?></span>
-        <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
+        <wa-badge variant="brand" appearance="outlined">Story Cinema™ Feature</wa-badge>
       </p>
       <h1 id="dome-title" class="dome-title"><?= $e($show->title) ?></h1>
     </div>
@@ -123,7 +123,7 @@ $listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-'
       <div class="dome-panel dome-panel--playing" data-panel="playing" hidden>
         <div class="dome-playing-top">
           <p class="dome-chapter-label" data-dome-chapter-label>Chapter <?= $startChapter ?></p>
-          <p class="dome-wip-pill" data-dome-wip-pill>Story Cinema™ &middot; Work in Progress</p>
+          <p class="dome-wip-pill" data-dome-wip-pill>Story Cinema™ &middot; Full Dome Projection</p>
         </div>
         <p class="dome-lyric" data-dome-lyric aria-live="off"></p>
       </div>
@@ -211,7 +211,7 @@ $listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-'
               <span class="dc-num"><?= $track->number ?></span>
               <span class="dc-title"><?= $e($track->title) ?></span>
               <?php if ($hasCinema): ?>
-                <span class="dc-cinema" title="Includes Story Cinema™ widescreen scenes (Work in Progress)"><wa-icon name="film" aria-hidden="true"></wa-icon> <span class="dc-badge-text">Story Cinema™</span></span>
+                <span class="dc-cinema" title="Includes Story Cinema™ widescreen scenes"><wa-icon name="film" aria-hidden="true"></wa-icon> <span class="dc-badge-text">Story Cinema™</span></span>
               <?php else: ?>
                 <span class="dc-building" title="Story Cinema™ scene being built — showing Dome Theater orbital preview"><wa-icon name="planet-ringed" aria-hidden="true"></wa-icon> <span class="dc-badge-text">Dome Preview &middot; Being Built</span></span>
               <?php endif; ?>

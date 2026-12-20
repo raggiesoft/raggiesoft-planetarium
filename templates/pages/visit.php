@@ -95,7 +95,7 @@ $e = View::e(...);
       <div class="feature">
         <wa-icon name="headphones" family="duotone" aria-hidden="true"></wa-icon>
         <h3>Watch here or in The Listening Room</h3>
-        <p>Both Work-in-Progress Story Cinema™ features play in the Dome Theater here and inside The Listening Room's widescreen stage.</p>
+        <p>Both ten-chapter Story Cinema™ features play in the Dome Theater here and inside The Listening Room's widescreen stage.</p>
       </div>
     </div>
   </section>
@@ -104,7 +104,7 @@ $e = View::e(...);
     <h2 id="tips-title" class="section-title"><wa-icon name="moon-stars" aria-hidden="true"></wa-icon> Enjoying the double feature at home</h2>
     <ul class="tips-list">
       <li><wa-icon name="circle-play" aria-hidden="true"></wa-icon> Watch Show 1 (<em>Sanctuary [Zero-G]</em>) before Show 2 (<em>Mile Marker 98</em>) &mdash; the distress call at the end of Show 1 leads directly into Show 2's opening orbit.</li>
-      <li><wa-icon name="film" aria-hidden="true"></wa-icon> Both shows are currently playing as a <strong>Story Cinema™ Work in Progress</strong>: finished widescreen chapters project inside the dome today, while chapters still in production display our animated Dome Theater projector preview.</li>
+      <li><wa-icon name="film" aria-hidden="true"></wa-icon> Every chapter across both shows projects widescreen <strong>Story Cinema™</strong> scenes overhead, or you can toggle the classic Dome Theater orbital star projector anytime using the viewing comfort switches.</li>
       <li><wa-icon name="telescope" aria-hidden="true"></wa-icon> Curious about what is actually overhead tonight? Visit <a href="/tonight">Tonight's Sky</a> for real-time moon phase and twilight calculations.</li>
       <li><wa-icon name="microphone-lines" aria-hidden="true"></wa-icon> Stay through the final piano notes of chapter ten for the Planetarium Narrator's curtain call as the virtual house lights warm back up.</li>
     </ul>

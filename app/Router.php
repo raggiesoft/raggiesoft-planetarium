@@ -53,7 +53,7 @@ final class Router
             $path === '/' => new Page(
                 template: 'lobby',
                 title: 'Engine Room Records Planetarium',
-                description: 'Now showing online: the Twin Moons Story Cinema™ double feature (Work in Progress) by The Stardust Engine — Sanctuary (Zero-G) and Mile Marker 98.',
+                description: 'Now showing online: the Twin Moons Story Cinema™ double feature by The Stardust Engine — Sanctuary (Zero-G) and Mile Marker 98.',
                 path: '/',
                 navKey: 'lobby',
                 vars: ['shows' => $this->catalog->all()],

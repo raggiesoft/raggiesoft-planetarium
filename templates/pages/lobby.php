@@ -34,7 +34,7 @@ $e = View::e(...);
        width="1344" height="756" fetchpriority="high">
   <div class="lobby-hero-shade" aria-hidden="true"></div>
   <div class="lobby-hero-copy">
-    <p class="lobby-eyebrow"><wa-icon name="stars" aria-hidden="true"></wa-icon> Now Showing Online &middot; Story Cinema™ Work in Progress</p>
+    <p class="lobby-eyebrow"><wa-icon name="stars" aria-hidden="true"></wa-icon> Now Showing Online &middot; Official Story Cinema™ Double Feature</p>
     <h1 id="lobby-title">The Twin Moons Double Feature</h1>
     <p class="lobby-lede">Step inside the fictional dome theater from the story world of <em>The Stardust Engine</em>. Watch both full-dome shows in order &mdash; first drifting through Cassidy's weightless orbit, then riding with Ryan on the long road home.</p>
     <div class="lobby-actions">
@@ -54,7 +54,7 @@ $e = View::e(...);
 <section id="now-showing" class="lobby-section" aria-labelledby="now-showing-title">
   <div class="lobby-wrap">
     <h2 id="now-showing-title" class="section-title"><wa-icon name="film" aria-hidden="true"></wa-icon> Tonight in the Online Dome</h2>
-    <p class="section-lede">Each show runs about 55 minutes and plays all ten chapters straight through with synchronized lyrics overhead. Both features are currently screening as a <strong>Story Cinema™ Work in Progress</strong> &mdash; projecting completed widescreen scenes alongside our live Dome Theater orbital preview for chapters still being built.</p>
+    <p class="section-lede">Each show runs about 55 minutes and plays all ten chapters straight through with widescreen <strong>Story Cinema™</strong> scenes and synchronized lyrics overhead &mdash; experienced online from the fictional Blacksburg story dome of <em>The Stardust Engine</em>.</p>
 
     <div class="ticket-grid">
       <?php foreach ($shows as $show): ?>
@@ -65,7 +65,7 @@ $e = View::e(...);
           <div class="ticket-body">
             <div class="ticket-badges">
               <wa-badge variant="brand"><?= $e($show->showLabel) ?></wa-badge>
-              <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
+              <wa-badge variant="brand" appearance="outlined">Story Cinema™ Feature</wa-badge>
               <wa-badge variant="neutral" appearance="outlined"><?= $e($show->watchNote) ?></wa-badge>
               <wa-badge variant="neutral" appearance="outlined"><?= $e($show->moon) ?></wa-badge>
             </div>

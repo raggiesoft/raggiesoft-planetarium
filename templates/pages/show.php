@@ -49,7 +49,7 @@ $listeningRoomFeatureUrl = 'https://music.raggiesoft.com/playlists/planetarium-'
     <div class="program-intro">
       <p class="program-eyebrow">
         <wa-badge variant="brand"><?= $e($show->showLabel) ?></wa-badge>
-        <wa-badge variant="warning" appearance="outlined">Story Cinema™ &middot; Work in Progress</wa-badge>
+        <wa-badge variant="brand" appearance="outlined">Story Cinema™ Feature</wa-badge>
         <wa-badge variant="neutral" appearance="outlined"><?= $e($show->watchNote) ?></wa-badge>
         <wa-badge variant="neutral" appearance="outlined"><?= $e($show->moon) ?></wa-badge>
       </p>

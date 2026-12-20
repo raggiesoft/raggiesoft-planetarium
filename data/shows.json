@@ -4104,7 +4104,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/web-mp3/1-05-star-city-orbital-ward.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/hq-mp3/1-05-star-city-orbital-ward.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-mile-marker-98/star-city-orbital-ward",
-                    "storyHtml": "<p>After being salvaged from the debris field in <em>Mayday</em>, the album's tempo slows into a brooding 1980s hard rock ballad. <em>Star City (Orbital Ward)</em> transposes Ryan's actual 1990 recovery at Star City General Hospital into an orbital medical bay. </p>\n<p>The planetarium narrator returns to clinically assess the damage, juxtaposing Ryan's visceral frustration. The lyrics adapt the strict survival routines of \"Protocol T-10\". The \"four-hour clock\" for hydration, the \"Iron Dome\" morning routine, the 15-minute pressure \"weight shifts,\" and the \"Freight Dog\" twin-lift are all translated into the mechanical maintenance of a heavily damaged but surviving starship.</p>",
+                    "storyHtml": "<p>After being salvaged from the debris field in <em>Mayday</em>, the album's tempo slows into a brooding 1980s hard rock ballad. <em>Star City: Orbital Ward</em> transposes Ryan's actual 1990 recovery at Star City General Hospital into an orbital medical bay. </p>\n<p>The planetarium narrator returns to clinically assess the damage, juxtaposing Ryan's visceral frustration. The lyrics adapt the strict survival routines of \"Protocol T-10\". The \"four-hour clock\" for hydration, the \"Iron Dome\" morning routine, the 15-minute pressure \"weight shifts,\" and the \"Freight Dog\" twin-lift are all translated into the mechanical maintenance of a heavily damaged but surviving starship.</p>",
                     "cues": [
                         {
                             "start": 9.493,
@@ -4114,7 +4114,7 @@
                         {
                             "start": 14.998,
                             "end": 24.288,
-                            "text": "Following the fragmentation event, the central engine has been salvaged and transported to the Star City Orbital Ward."
+                            "text": "Following the fragmentation event, the central engine has been salvaged and transported to the Star City: Orbital Ward."
                         },
                         {
                             "start": 26.81,
@@ -4189,7 +4189,7 @@
                         {
                             "start": 126.8,
                             "end": 130.5,
-                            "text": "Star City Orbital Ward!"
+                            "text": "Star City: Orbital Ward!"
                         },
                         {
                             "start": 130.5,
@@ -4274,7 +4274,7 @@
                         {
                             "start": 212.8,
                             "end": 216.5,
-                            "text": "Star City Orbital Ward!"
+                            "text": "Star City: Orbital Ward!"
                         },
                         {
                             "start": 216.522,
@@ -4334,7 +4334,7 @@
                         {
                             "start": 286.5,
                             "end": 291,
-                            "text": "Star City Orbital Ward!"
+                            "text": "Star City: Orbital Ward!"
                         },
                         {
                             "start": 291,
@@ -4393,7 +4393,7 @@
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-05a-star-city-orbital-ward-ring-dock.jpg",
                             "alt": "Wide 65mm orbital vista of the white four-spoke centrifugal Star City: Orbital Ward medical ring station above a glowing blue planet as the white-and-orange Star-of-Life Orbital Medevac Cutter docks on the left and unmarked silver-white U.S.S. Ad Astra with her cyan nose ring arrives along emerald alignment beams on the right",
                             "kicker": "Meeting at Star City: Orbital Ward • Medevac Cutter & U.S.S. Ad Astra",
-                            "caption": "\"Following the fragmentation event, the central engine has been salvaged and transported to the Star City Orbital Ward.\" — As the white-and-orange Orbital Medevac Cutter docks at the central Trauma Hub, U.S.S. Ad Astra arrives simultaneously at the Visitor Dock so the family meets Ryan at the hospital.",
+                            "caption": "\"Following the fragmentation event, the central engine has been salvaged and transported to the Star City: Orbital Ward.\" — As the white-and-orange Orbital Medevac Cutter docks at the central Trauma Hub, U.S.S. Ad Astra arrives simultaneously at the Visitor Dock so the family meets Ryan at the hospital.",
                             "motion": "pull-out"
                         },
                         {
@@ -4409,7 +4409,7 @@
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-36-orbital-ward-mat-stretches-protocol-t10.jpg",
                             "alt": "Inside the curved Star City: Orbital Ward inpatient spinal rehabilitation gym overlooking a glowing blue planetary horizon, showing Ryan reclining on a padded blue physical therapy mat table in a plain maroon shirt and grey sweatpants while an orbital physical therapist in light-blue scrubs guides Cassidy in passive ankle and leg stretches and youngest sister Holly records notes in her black binder",
                             "kicker": "Inpatient Orbital Rehab • Passive Range-of-Motion Mat Stretches",
-                            "caption": "\"Star City Orbital Ward! / Strapped to the table, strapped to the board!\" — Mirroring his January 1991 inpatient physical therapy in Roanoke, an orbital therapist guides Cassidy through Ryan's daily passive leg stretches on the padded blue mat table while Holly logs every step into Protocol T-10.",
+                            "caption": "\"Star City: Orbital Ward! / Strapped to the table, strapped to the board!\" — Mirroring his January 1991 inpatient physical therapy in Roanoke, an orbital therapist guides Cassidy through Ryan's daily passive leg stretches on the padded blue mat table while Holly logs every step into Protocol T-10.",
                             "motion": "pan-left"
                         },
                         {
@@ -4447,7 +4447,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/web-mp3/1-06-the-anchors-hold.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/hq-mp3/1-06-the-anchors-hold.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-mile-marker-98/the-anchors-hold",
-                    "storyHtml": "<p>Slowing down the tempo but maintaining the heavy 1980s rock edge, <em>The Anchor's Hold</em> is a massive, emotional power ballad. Operating entirely from Ryan's perspective, this track details the early days of his recovery in the Star City Orbital Ward. </p>\n<p>The core of the song is a tribute to Cassidy. Refusing to leave his side, the \"Anchor\" grounds the broken \"Engine.\" The lyrics explicitly reference their physical bond—the grounding comfort of a tight embrace—as the only force strong enough to hold his fragmented pieces together while the medical diagnostics run in the background. It is raw, vulnerable, and unmistakably heavy.</p>",
+                    "storyHtml": "<p>Slowing down the tempo but maintaining the heavy 1980s rock edge, <em>The Anchor's Hold</em> is a massive, emotional power ballad. Operating entirely from Ryan's perspective, this track details the early days of his recovery in the Star City: Orbital Ward. </p>\n<p>The core of the song is a tribute to Cassidy. Refusing to leave his side, the \"Anchor\" grounds the broken \"Engine.\" The lyrics explicitly reference their physical bond—the grounding comfort of a tight embrace—as the only force strong enough to hold his fragmented pieces together while the medical diagnostics run in the background. It is raw, vulnerable, and unmistakably heavy.</p>",
                     "cues": [
                         {
                             "start": 0,
@@ -4784,7 +4784,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/web-mp3/1-07-the-penumbra-transit.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/hq-mp3/1-07-the-penumbra-transit.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-mile-marker-98/the-penumbra-transit",
-                    "storyHtml": "<p>Released from the Star City Orbital Ward, Ryan and his family begin the long journey home. However, their trajectory inevitably carries them into the shadow of the parent planet. This track serves as the heavy-rock mirror to the coldest, most brooding track on <em>Sanctuary (Zero-G)</em>.</p>\n<p>Bringing back the 1990s planetarium narrator, the track opens with the same educational but ominous warning about the nature of a celestial shadow. Operating from Ryan's point of view, he is no longer alone in the freezing vacuum of space. With Cassidy piloting the vessel, the track beautifully fuses Ryan's driving 1980s hard rock with her signature analog synthesizers and icy spatial reverb. It is a heavy, atmospheric anthem about facing the darkest part of the journey together.</p>",
+                    "storyHtml": "<p>Released from the Star City: Orbital Ward, Ryan and his family begin the long journey home. However, their trajectory inevitably carries them into the shadow of the parent planet. This track serves as the heavy-rock mirror to the coldest, most brooding track on <em>Sanctuary (Zero-G)</em>.</p>\n<p>Bringing back the 1990s planetarium narrator, the track opens with the same educational but ominous warning about the nature of a celestial shadow. Operating from Ryan's point of view, he is no longer alone in the freezing vacuum of space. With Cassidy piloting the vessel, the track beautifully fuses Ryan's driving 1980s hard rock with her signature analog synthesizers and icy spatial reverb. It is a heavy, atmospheric anthem about facing the darkest part of the journey together.</p>",
                     "cues": [
                         {
                             "start": 7.553,
@@ -6040,17 +6040,17 @@
                         {
                             "start": 78.5,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-10-twin-moons-touchdown-sunset-homecoming.jpg",
-                            "alt": "Golden-hour Appalachian sunset in the meadow behind Aunt Martha's white clapboard Progress Street NE farmhouse with its wooden 1:12 porch ramp and two pale moons above the Blue Ridge ridges, showing U.S.S. Ad Astra landed on struts with her boarding ramp lowered as Ryan propels his manual wheelchair forward with Cassidy holding his rear push-handles followed by Holly, Evan, and Tyler",
-                            "kicker": "Progress Street NE Meadow • Wheels Down on Solid Ground",
-                            "caption": "\"Twin Moons! Touching down on the solid ground! / The Engine and the Anchor locking into the groove\" — Landed behind Aunt Martha's white clapboard farmhouse, Ryan propels his wheelchair onto home soil with Cassidy on his rear push-handles alongside Holly, Evan, and Tyler.",
+                            "alt": "Golden-hour Appalachian sunset in the meadow behind Aunt Martha's white clapboard Progress Street NE farmhouse with its newly built wooden 1:12 porch ramp and two pale moons above the Blue Ridge ridges, showing U.S.S. Ad Astra landed on struts with her boarding ramp lowered as Ryan propels his manual wheelchair forward with Cassidy holding his rear push-handles followed by Holly, Evan, and Tyler",
+                            "kicker": "Progress Street NE Meadow • Welcome-Home Ramp Waiting on Earth",
+                            "caption": "\"Twin Moons! Touching down on the solid ground! / The Engine and the Anchor locking into the groove\" — Landed behind Aunt Martha's white clapboard farmhouse—where Uncle Jack and Ryan's dad built the new 1:12 porch ramp from blueprints transmitted home during his eleven weeks at Star City: Orbital Ward—Ryan rolls onto home soil with Cassidy, Holly, Evan, and Tyler.",
                             "motion": "pull-out"
                         },
                         {
                             "start": 217,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-30-touchdown-porch-ramp-dusk-homecoming.jpg",
-                            "alt": "Dusk view at Aunt Martha's white clapboard Progress Street NE farmhouse with warm porch lanterns lit, two pale moons overhead, and U.S.S. Ad Astra resting in the distant meadow as Ryan rolls up the 1:12 wooden front-porch ramp with Cassidy holding his rear push-handles",
-                            "kicker": "1:12 Wooden Porch Ramp • Warm Porch Lanterns on Progress Street NE",
-                            "caption": "\"We finally found the gravity, we're ready to move! / Touchdown!\" — With U.S.S. Ad Astra resting quietly in the rear meadow, Ryan rolls up the hand-built wooden porch ramp toward the glowing front door with Cassidy at his handles.",
+                            "alt": "Dusk view at Aunt Martha's white clapboard Progress Street NE farmhouse with warm porch lanterns lit, two pale moons overhead, and U.S.S. Ad Astra resting in the distant meadow as Ryan rolls up the newly built 1:12 wooden front-porch ramp with Cassidy holding his rear push-handles",
+                            "kicker": "Transmitted From Star City: Orbital Ward • 1:12 Porch Ramp at Dusk",
+                            "caption": "\"We finally found the gravity, we're ready to move! / Touchdown!\" — Built at home from the message and 1:12 blueprints the family transmitted during Ryan's stay at Star City: Orbital Ward, the new wooden ramp welcomes Ryan and Cassidy up toward the lantern-lit front porch.",
                             "motion": "push-in"
                         },
                         {

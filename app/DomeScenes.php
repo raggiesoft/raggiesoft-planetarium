@@ -61,7 +61,7 @@ final class DomeScenes
                 2  => ['kind' => 'debris', 'caption' => 'Saturn\'s rings may be what\'s left of something that crossed that line: countless pieces of ice and rock, still circling together.'],
                 3  => ['kind' => 'impact', 'caption' => 'A ship is struck by the debris field. Alarms sound and the screens go quiet for a moment, but the crew is still with us.'],
                 4  => ['kind' => 'telemetry', 'caption' => 'A distress call crosses the dark. It\'s the same signal Cassidy heard at the end of Show 1, and help is already turning toward it.'],
-                5  => ['kind' => 'station', 'caption' => 'Star City Orbital Ward: a slowly spinning ring station high above the clouds, where the crew can rest and heal.'],
+                5  => ['kind' => 'station', 'caption' => 'Star City: Orbital Ward: a slowly spinning ring station high above the clouds, where the crew can rest and heal.'],
                 6  => ['kind' => 'gravity-well', 'caption' => 'When one ship loses power, another can hold it steady. Two hulls, one anchor.'],
                 7  => ['kind' => 'eclipse', 'caption' => 'Chapter seven again, and the same shadow. This time we see the eclipse from the second moon\'s orbit, on the way home.'],
                 8  => ['kind' => 'spin', 'caption' => 'Spin a ring fast enough and everyone inside feels gently pressed toward the floor. That\'s artificial gravity, the way long voyages keep their feet on the deck.'],

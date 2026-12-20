@@ -111,7 +111,7 @@ final class StarGuide
                 'slug' => 'ring-station',
                 'icon' => 'ring',
                 'meaning' => 'A wheel-shaped station design, first sketched by space pioneers in the early 1900s, where the whole ring slowly spins so the people inside feel weight.',
-                'inTheShow' => 'Star City Orbital Ward: a calm, spinning place to rest and heal, high above the clouds.',
+                'inTheShow' => 'Star City: Orbital Ward: a calm, spinning place to rest and heal, high above the clouds.',
                 'chapters' => [[ShowId::MileMarker, 5]],
             ],
             [

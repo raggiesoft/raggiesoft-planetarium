@@ -3799,7 +3799,7 @@
                     "audioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/web-mp3/1-04-mayday-the-intercept.mp3",
                     "hqAudioUrl": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2003-mile-marker-98/hq-mp3/1-04-mayday-the-intercept.mp3",
                     "listenUrl": "https://music.raggiesoft.com/the-stardust-engine/2003-mile-marker-98/mayday-the-intercept",
-                    "storyHtml": "<p>Immediately following the catastrophic collision of <em>Impact</em>, Ryan is trapped in the wreckage. This track serves as the narrative bridge between the two albums. Operating from his isolated perspective, he intercepts the clean, mathematical data stream sent by Cassidy in <em>Moon 1, Track 9 (Telemetry)</em>. </p>\n<p>Realizing his sister is out there in a stable orbit, Ryan broadcasts a frantic, heavy-rock distress signal—a Mayday call begging her to come quickly before his life support fails. The second half of the track shifts from isolation to salvation as Cassidy arrives, bringing the rest of the family (Holly and the twins) to pull the broken \"Engine\" out of the dark and transport him to safety. It is a massive, emotional 1980s arena rock anthem of survival and family loyalty.</p>",
+                    "storyHtml": "<p>Immediately following the catastrophic collision of <em>Impact</em>, Ryan is trapped alone in the wreckage of Survey Pod 02. This track serves as the narrative bridge between the two albums. Operating from his isolated perspective, he intercepts the clean, mathematical data stream sent by Cassidy in <em>Moon 1, Track 9 (Telemetry)</em>. </p>\n<p>Realizing his sister is out there in a stable orbit, Ryan broadcasts a frantic, heavy-rock distress signal—a Mayday call begging for help before his life support fails. Triangulating his exact position at Buoy 98, Cassidy patches the whole family onto Ryan's open radio channel alongside Star City Orbital Emergency Search &amp; Rescue (\"The cavalry is here\") so a heavy medevac rescue cutter can extricate him from the debris field while U.S.S. Ad Astra races to meet him at Star City: Orbital Ward.</p>",
                     "cues": [
                         {
                             "start": 0,
@@ -4065,25 +4065,33 @@
                             "start": 36.8,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-32-mayday-emerald-coordinates-ryan-face.jpg",
                             "alt": "Tight 65mm close-up of Ryan O'Connell trapped solo inside the frost-rimmed, wiring-draped damaged cockpit of Survey Pod 02 with a buckled dark-steel helm beam pinning his lower chest and waist, lifting his corded radio hand-mic with visible cold breath mist as vivid emerald-green telemetry light and a crisp sine-wave pulse reflect in his rectangular glasses",
-                            "kicker": "Pinned in the Broken Shell • Sudden Bright Green Telemetry",
-                            "caption": "\"I was suffocating slowly in the broken shell ... But the console flickered with a sudden bright green / The cleanest set of numbers that I've ever seen!\" — Pinned alone from the waist down behind the buckled dark-steel helm beam, Ryan lifts the radio mic as Cassidy's emerald waveform reflects across his glasses.",
+                            "kicker": "Pinned in the Broken Shell • Family & Rescue Over the Radio",
+                            "caption": "\"I was suffocating slowly in the broken shell ... But the console flickered with a sudden bright green / The cleanest set of numbers that I've ever seen!\" — Pinned alone behind the buckled helm beam, Ryan hears Cassidy, the family, and Orbital Emergency Rescue lock onto his radio frequency as her emerald telemetry reflects across his glasses.",
                             "motion": "push-in"
                         },
                         {
                             "start": 114.5,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-04-mayday-cyan-bow-ring-rescue.jpg",
-                            "alt": "Over-the-shoulder view inside the buckled, frost-rimmed wreckage of Survey Pod 02 with the left side mangled and unoccupied, showing solo Ryan O'Connell pinned across the lap and waist by a twisted dark-steel console beam while holding a corded radio mic beside a bright emerald-green circular radar scope as unmarked U.S.S. Ad Astra arrives head-on outside the spiderweb-cracked canopy with her glowing cyan nose ring",
-                            "kicker": "Caught Inside the Wreckage • U.S.S. Ad Astra Arrives Head-On",
-                            "caption": "\"I'm watching the horizon on the shattered screen / Then a shadow blocks the starlight, massive and wide ... A heavy rescue vessel crossing the divide!\" — Pinned solo behind the collapsed helm beam beside shattered side screens and Cassidy's bright emerald radar waveform, Ryan watches U.S.S. Ad Astra arrive head-on with the family aboard.",
+                            "alt": "Over-the-shoulder view inside the buckled, frost-rimmed wreckage of Survey Pod 02 with the left side mangled and unoccupied, showing solo Ryan O'Connell pinned across the lap and waist by a twisted dark-steel console beam while holding a corded radio mic beside a bright emerald-green circular radar scope as a rugged white-and-orange Star-of-Life Orbital Search & Rescue Medevac Cutter arrives head-on outside with flashing red-amber strobes and twin searchlights",
+                            "kicker": "A Heavy Rescue Vessel • Orbital Search & Rescue Arrives Head-On",
+                            "caption": "\"Then a shadow blocks the starlight, massive and wide ... A heavy rescue vessel crossing the divide!\" — Guided in by Cassidy's coordinate relay while the family stays on Ryan's open radio line, an armored white-and-orange Orbital Search & Rescue Medevac Cutter parts the ice ring with blazing searchlights and emergency strobes.",
                             "motion": "push-in"
                         },
                         {
                             "start": 179.9,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-14-mayday-boarding-tube-family-rescue.jpg",
-                            "alt": "Side-on 65mm view across the circular airlock connecting the frost-rimmed, pried-open wreckage of Survey Pod 02 with a yellow hydraulic rescue spreader on the left to warm golden-lit U.S.S. Ad Astra on the right as twin cousins Evan and Tyler carry Ryan immobilized flat on a horizontal white-and-orange rigid orbital medevac spine board covered by Aunt Martha's patchwork quilt while Cassidy clasps his hand and youngest sister Holly guides clearance",
-                            "kicker": "Hydraulic Extrication & Rigid Spine Board • \"You Brought the Whole Family\"",
-                            "caption": "\"The freight dogs and the captain stepping through the breach / You brought the whole family right into my reach!\" — Having pried back the buckled console beam inside the damaged pod, Evan and Tyler carry Ryan flat on a rigid medevac spine board under Aunt Martha's quilt into U.S.S. Ad Astra while Cassidy holds his hand and Holly guides emergency transport to Star City: Orbital Ward.",
+                            "alt": "Side-on 65mm view across the circular airlock connecting the frost-rimmed, pried-open wreckage of Survey Pod 02 with a yellow hydraulic rescue spreader on the left to the white-and-orange Orbital Medevac Cutter trauma bay on the right as three EVA flight paramedics in pressurized white-and-orange Star-of-Life trauma suits carry Ryan immobilized flat on a rigid spine board with a clear medical oxygen mask, thermal blanket, and live radio headset",
+                            "kicker": "Pressurized EVA Paramedic Extrication • Rigid Trauma Spine Board",
+                            "caption": "\"You didn't leave me in the dark / You tracked the signal, you found the spark\" — Having pried back the buckled steel beam with a hydraulic spreader, three pressurized EVA flight paramedics carry Ryan flat on a rigid trauma spine board with emergency oxygen while his headset keeps Cassidy's voice in his ears.",
                             "motion": "pan-left"
+                        },
+                        {
+                            "start": 239.2,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-35-mayday-medevac-cutter-departing-to-ward.jpg",
+                            "alt": "Exterior 65mm chase view of the rugged white-and-orange Star-of-Life Orbital Medevac Cutter blasting out of Vespera's dark ice-and-rock debris belt on four blue engine plumes with flashing red-amber roof strobes toward the distant white four-spoke Star City: Orbital Ward ring station while a cyan beacon arc from U.S.S. Ad Astra converges from outer orbit",
+                            "kicker": "\"The Cavalry Is Here\" • Emergency Burn to Star City: Orbital Ward",
+                            "caption": "\"You read the line. You made the time. The cavalry is here.\" — Emergency strobes flashing across four full-burn thrusters, the Orbital Medevac Cutter rockets Ryan out of the debris belt toward Star City: Orbital Ward as U.S.S. Ad Astra's cyan beacon converges to meet him there.",
+                            "motion": "pan-right"
                         }
                     ]
                 },
@@ -4383,33 +4391,49 @@
                         {
                             "start": 0,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-05a-star-city-orbital-ward-ring-dock.jpg",
-                            "alt": "U.S.S. Ad Astra approaching along emerald optical docking beams toward the central zero-G hub of the white four-spoke Star City: Orbital Ward centrifugal medical ring station in high planetary orbit",
-                            "kicker": "Planetarium Narrator • Approaching Star City: Orbital Ward",
-                            "caption": "\"Following the fragmentation event, the central engine has been salvaged and transported to the Star City Orbital Ward.\" — Guided by twin emerald alignment beams, U.S.S. Ad Astra docks at the central hub of the gleaming four-spoke centrifugal medical ring.",
+                            "alt": "Wide 65mm orbital vista of the white four-spoke centrifugal Star City: Orbital Ward medical ring station above a glowing blue planet as the white-and-orange Star-of-Life Orbital Medevac Cutter docks on the left and unmarked silver-white U.S.S. Ad Astra with her cyan nose ring arrives along emerald alignment beams on the right",
+                            "kicker": "Meeting at Star City: Orbital Ward • Medevac Cutter & U.S.S. Ad Astra",
+                            "caption": "\"Following the fragmentation event, the central engine has been salvaged and transported to the Star City Orbital Ward.\" — As the white-and-orange Orbital Medevac Cutter docks at the central Trauma Hub, U.S.S. Ad Astra arrives simultaneously at the Visitor Dock so the family meets Ryan at the hospital.",
                             "motion": "pull-out"
                         },
                         {
                             "start": 75.7,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-05b-star-city-orbital-ward-protocol-t10.jpg",
-                            "alt": "Inside the curved Star City: Orbital Ward spinal rehabilitation suite overlooking a planetary horizon with Cassidy's cream three-cushion sleeper-sofa, white pillow, and patchwork quilt on the right, showing Ryan in his manual titanium wheelchair holding Cassidy's hand alongside Holly with her navy binder and hot chocolate mugs and twin cousins Evan and Tyler",
-                            "kicker": "Protocol T-10 Circle • Four-Hour Clock & Bedside Sleeper-Sofa",
-                            "caption": "\"Now I'm running my life on a four-hour clock\" — Beside Cassidy's three-cushion sleeper-sofa and Aunt Martha's quilt, Ryan holds Cassidy's hand surrounded by Holly with the navy Protocol T-10 binder, hot chocolate mugs, and twin spotters Evan and Tyler.",
+                            "alt": "Inside the curved Star City: Orbital Ward hospital room overlooking a glowing blue planet with Cassidy's cream three-cushion sleeper-sofa, white pillow on the bed-facing armrest, and Aunt Martha's patchwork quilt on the right, showing Ryan propped in his white diagnostic hospital bed wearing a light-blue recovery top and white TLSO thoracic torso brace while Cassidy holds his hand alongside Holly with her dark-navy binder and steaming mugs and twin cousins Evan and Tyler",
+                            "kicker": "Diagnostic Bed Reunion • Four-Hour Clock & Thoracic Brace",
+                            "caption": "\"Strapped down to the diagnostic bed ... Now I'm running my life on a four-hour clock\" — Propped in his orbital hospital bed in a thoracic fusion brace beside Cassidy's sleeper-sofa and Aunt Martha's quilt, Ryan holds Cassidy's hand surrounded by Holly with the Protocol T-10 binder, hot chocolate mugs, and twins Evan and Tyler.",
                             "motion": "push-in"
                         },
                         {
                             "start": 126.8,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-36-orbital-ward-mat-stretches-protocol-t10.jpg",
+                            "alt": "Inside the curved Star City: Orbital Ward inpatient spinal rehabilitation gym overlooking a glowing blue planetary horizon, showing Ryan reclining on a padded blue physical therapy mat table in a plain maroon shirt and grey sweatpants while an orbital physical therapist in light-blue scrubs guides Cassidy in passive ankle and leg stretches and youngest sister Holly records notes in her black binder",
+                            "kicker": "Inpatient Orbital Rehab • Passive Range-of-Motion Mat Stretches",
+                            "caption": "\"Star City Orbital Ward! / Strapped to the table, strapped to the board!\" — Mirroring his January 1991 inpatient physical therapy in Roanoke, an orbital therapist guides Cassidy through Ryan's daily passive leg stretches on the padded blue mat table while Holly logs every step into Protocol T-10.",
+                            "motion": "pan-left"
+                        },
+                        {
+                            "start": 161.2,
+                            "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-37-orbital-ward-slide-board-transfer-training.jpg",
+                            "alt": "Inside the curved Star City: Orbital Ward spinal rehabilitation gym overlooking a glowing blue planet, showing Ryan pressing down with full upper-body strength across a wooden transfer slide-board from the padded blue mat table into his locked manual wheelchair while Cassidy kneels bracing the front frame, identical twins Evan and Tyler spot closely behind him, and youngest sister Holly checks off her black binder",
+                            "kicker": "Slide-Board Transfer Drills • Five-Cousin Rehab Circle",
+                            "caption": "\"Every fifteen minutes I've got to shift the weight ... The freight dogs pull me up the maintenance hatch\" — Pressing down with full upper-body strength, Ryan transfers across a wooden slide-board from the blue therapy mat into his locked manual wheelchair while Cassidy braces the front frame, Evan and Tyler spot behind him, and Holly checks off Protocol T-10.",
+                            "motion": "push-in"
+                        },
+                        {
+                            "start": 212.8,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-23-orbital-ward-freight-dog-twin-spotter-corridor.jpg",
                             "alt": "Front-tracking view down the curved Star City: Orbital Ward promenade corridor overlooking a blue planetary limb showing Ryan propelling his manual wheelchair at center with Cassidy holding his rear push-handles, Holly checking her pocket stopwatch with her navy binder, and twins Evan and Tyler walking abreast",
-                            "kicker": "Centrifugal Promenade • \"A Crew to Lift Me, A Spotter on the Time\"",
-                            "caption": "\"I've got a crew to lift me, I've got a spotter on the time\" — Ryan propels his own titanium push-rims down the curved orbital corridor with Cassidy on his rear handles, Holly timing fifteen-minute intervals, and Evan and Tyler striding beside them.",
+                            "kicker": "First Ward Lap • \"A Crew to Lift Me, A Spotter on the Time\"",
+                            "caption": "\"I've got a crew to lift me, I've got a spotter on the time\" — Cleared for fifteen-minute corridor laps, Ryan propels his own titanium push-rims down the curved orbital promenade with Cassidy on his rear handles, Holly timing pressure shifts, and Evan and Tyler striding beside them.",
                             "motion": "pan-right"
                         },
                         {
                             "start": 242.7,
                             "src": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/ad-astra/slides-planetarium-mm98/mm98-24-orbital-ward-observation-window-guitar-roar.jpg",
                             "alt": "Three-quarter profile shot of Ryan O'Connell in his manual titanium wheelchair beside the curved Star City: Orbital Ward window as golden orbital sunrise breaks over the planet, playing his unbranded cherry-sunburst electric guitar through studio headphones and a belt-pack amp",
-                            "kicker": "Orbital Dawn Solo • \"The Engine Still Roars!\"",
-                            "caption": "\"I'm learning how to fly it in the middle of the night! / But the engine still roars!\" — Playing silently through headphones into a belt-pack amp so he never wakes the ward, Ryan greets orbital sunrise on his cherry-sunburst guitar.",
+                            "kicker": "Orbital Dawn Solo • \"The Legs Are Silent, But the Engine Still Roars!\"",
+                            "caption": "\"The connection is broken. But the hands still work. The legs are silent. But the engine still roars!\" — Playing silently through headphones into a belt-pack amp so he never wakes the ward, Ryan greets orbital sunrise on his cherry-sunburst guitar.",
                             "motion": "climb"
                         }
                     ]
